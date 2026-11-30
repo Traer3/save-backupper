@@ -13,6 +13,7 @@ export interface UserData {
   gameName: string
   gamePath: string
   backupDelay: string
+  iconName: string
 }
 
 const NewBackup = (): React.JSX.Element => {
@@ -20,7 +21,8 @@ const NewBackup = (): React.JSX.Element => {
   const [userData, setUserData] = useState<UserData>({
     gameName: 'DarkSouls II',
     gamePath: 'C:\\Users\\traer\\AppData\\Roaming\\DarkSoulsII',
-    backupDelay: '43200'
+    backupDelay: '43200',
+    iconName: ''
   })
   const [showIcons, setShowIcons] = useState(false)
   const scrollRef = useRef<HTMLUListElement>(null)
@@ -92,6 +94,16 @@ const NewBackup = (): React.JSX.Element => {
     return console.log('test', userData)
   }
 
+  const selectIcon = (iconName: string): void => {
+    setUserData((prev) => {
+      if (prev.iconName === 'default') return prev
+      return {
+        ...prev,
+        iconName: iconName
+      }
+    })
+    setShowIcons(false)
+  }
   const hasError = trigeredError.length > 0
 
   return (
@@ -104,6 +116,7 @@ const NewBackup = (): React.JSX.Element => {
             newBackground="#4C7DC0"
             onClick={onShowIcons}
             setUserData={setUserData}
+            iconName={userData.iconName}
           />
           <div style={styles.formHolder}>
             <SaveTextInfoForm
@@ -124,7 +137,7 @@ const NewBackup = (): React.JSX.Element => {
             >
               {iconNames.map((iconName) => (
                 <li key={iconName} style={{ flexShrink: 0 }}>
-                  <ButtonForm size={50} iconName={iconName} />{' '}
+                  <ButtonForm size={50} iconName={iconName} onClick={() => selectIcon(iconName)} />{' '}
                   {/*добавишь функцию , если чел нажал на кнопку то получил имя желанной иконки  */}
                 </li>
               ))}
