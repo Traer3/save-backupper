@@ -11,6 +11,7 @@ interface SaveFileProps {
   gameName: string
   savePath: string
   backupDelay?: string
+  iconName?: string
 }
 
 const calculateRemainingSeconds = (
@@ -31,7 +32,12 @@ const calculateRemainingSeconds = (
   return diffInSeconds > 0 ? diffInSeconds : 0
 }
 
-const SaveFile = ({ gameName, savePath, backupDelay }: SaveFileProps): React.JSX.Element => {
+const SaveFile = ({
+  gameName,
+  savePath,
+  backupDelay,
+  iconName
+}: SaveFileProps): React.JSX.Element => {
   const queryClient = useQueryClient()
   const [showExtra, setShowExtra] = useState(false)
   const [backupComplet, setBackupComplite] = useState<boolean>(false)
@@ -112,7 +118,13 @@ const SaveFile = ({ gameName, savePath, backupDelay }: SaveFileProps): React.JSX
     <Loading loading={isBackingUp || isLoading || isDeleting || isArchiving}>
       <HighlightProblem isProblem={hasError} problem={trigeredError}>
         <>
-          <SaveForm disableEdit={true} name={gameName} onClick={showExtraInfo} isProblem={hasError}>
+          <SaveForm
+            disableEdit={true}
+            name={gameName}
+            iconName={iconName}
+            onClick={showExtraInfo}
+            isProblem={hasError}
+          >
             <TimerForm
               backupComplet={backupComplet}
               isBackingUp={isBackingUp}

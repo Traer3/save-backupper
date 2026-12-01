@@ -19,6 +19,19 @@ import oneHourIcon from '../../../../resources/oneHourIcon.png'
 import twelveHoursIcon from '../../../../resources/twelveHoursIcon.png'
 import thirtyDaysIcon from '../../../../resources/thirtyDaysIcon.png'
 import oneMonthIcon from '../../../../resources/oneMonthIcon.png'
+import DarkSoulsI from '../../../../resources//DarkSoulsI.png'
+import DarkSoulsII from '../../../../resources/DarkSoulsII.png'
+import DarkSoulsIII from '../../../../resources/DarkSoulsIII.png'
+import Bloodborne from '../../../../resources/Bloodborne.png'
+import EldenRing from '../../../../resources/EldenRing.png'
+import Noita from '../../../../resources/Noita.png'
+import Portal from '../../../../resources/Portal.png'
+import Portal2 from '../../../../resources/Portal2.png'
+import Prototype from '../../../../resources/Prototype.png'
+import Prototype2 from '../../../../resources/Prototype2.png'
+import ResidentEvil2 from '../../../../resources/ResidentEvil2.png'
+import Sekiro from '../../../../resources/Sekiro.png'
+import Terraria from '../../../../resources/Terraria.png'
 import DefaultIcon from '../../../../resources/defaultIcon.png'
 
 type ButtonFormProps = {
@@ -51,6 +64,19 @@ const icons = {
   twelveHours: twelveHoursIcon,
   thirtyDays: thirtyDaysIcon,
   oneMonth: oneMonthIcon,
+  darkSoulsI: DarkSoulsI,
+  darkSoulsII: DarkSoulsII,
+  darkSoulsIII: DarkSoulsIII,
+  boodborne: Bloodborne,
+  eldenRing: EldenRing,
+  noita: Noita,
+  portal: Portal,
+  portal2: Portal2,
+  prototype: Prototype,
+  prototype2: Prototype2,
+  residentEvil2: ResidentEvil2,
+  sekiro: Sekiro,
+  terraria: Terraria,
   default: DefaultIcon
 }
 

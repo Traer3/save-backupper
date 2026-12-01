@@ -36,7 +36,6 @@ export default function SaveTextInfoForm({
     const validTime = timeFormat(debouncedBackupDelay)
 
     const timeoutId = setTimeout(() => {
-      //хуйня не стабильная, если задержка ввода совпадет с таймером активации то setUserData запишит старое значение , выкенет из инпута . Это работа на 23 день , запись называется "«задача» Исправить баг с инпутом "
       setUserData((prev) => {
         if (prev.backupDelay === validTime) return prev
         return {
@@ -65,6 +64,7 @@ export default function SaveTextInfoForm({
   }
   const changePath = (value: string): void => {
     if (disableEdit || !setUserData) return
+    if (!savePath?.trim()) return
     // тут еще ебнутее , строка не должны быть пустой и должна быть системной
     setUserData((prev) => ({
       ...prev,
@@ -96,6 +96,7 @@ export default function SaveTextInfoForm({
         <InputForm
           disabled={disableEdit}
           placeholder={savePath}
+          value={savePath}
           onChange={(e) => changePath(e.target.value)}
         />
         <ButtonForm size={25} iconName="folder" onClick={selectBackupPath} />

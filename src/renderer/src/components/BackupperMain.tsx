@@ -131,7 +131,7 @@ const BackupperMain = ({ setAuthorized }: BackupperMainProps): React.JSX.Element
         {renderActiveOverlay()}
 
         {newBackup ? (
-          <NewBackup />
+          <NewBackup setNetBackup={setNetBackup} />
         ) : (
           <HighlightProblemFrom problem="Archiving all backups..." isProblem={problem}>
             <SaveListForm>
@@ -141,6 +141,7 @@ const BackupperMain = ({ setAuthorized }: BackupperMainProps): React.JSX.Element
                     gameName={obj.gameName}
                     savePath={obj.gamePath}
                     backupDelay={obj.backupDelay}
+                    iconName={obj.iconName}
                   />
                 </div>
               ))}

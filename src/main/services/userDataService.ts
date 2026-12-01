@@ -6,6 +6,7 @@ export interface UserDataEntry {
   gameName: string
   gamePath: string
   backupDelay: string
+  iconName: string
 }
 export class UserDataService {
   async readDataJson(): Promise<[]> {

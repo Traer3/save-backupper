@@ -16,11 +16,15 @@ export interface UserData {
   iconName: string
 }
 
-const NewBackup = (): React.JSX.Element => {
+interface NewBackupProps {
+  setNetBackup: React.Dispatch<React.SetStateAction<boolean>>
+}
+
+const NewBackup = ({ setNetBackup }: NewBackupProps): React.JSX.Element => {
   const queryClient = useQueryClient()
   const [userData, setUserData] = useState<UserData>({
     gameName: 'DarkSouls II',
-    gamePath: 'C:\\Users\\traer\\AppData\\Roaming\\DarkSoulsII',
+    gamePath: 'save path',
     backupDelay: '43200',
     iconName: ''
   })
@@ -28,21 +32,22 @@ const NewBackup = (): React.JSX.Element => {
   const scrollRef = useRef<HTMLUListElement>(null)
   const [trigeredError, setTrigeredError] = useState<string>('')
   const iconNames = [
-    'settings',
-    'addCircle',
-    'archive',
-    'cancel',
-    'close',
     'emptyTrash',
     'fullTrash',
-    'google',
     'mainLogo',
-    'save',
-    'start',
-    'terminal',
-    'toggleOff',
-    'toggleOn',
-    'folder',
+    'darkSoulsI',
+    'darkSoulsII',
+    'darkSoulsIII',
+    'boodborne',
+    'eldenRing',
+    'noita',
+    'portal',
+    'portal2',
+    'prototype',
+    'prototype2',
+    'residentEvil2',
+    'sekiro',
+    'terraria',
     'default'
   ]
 
@@ -91,6 +96,7 @@ const NewBackup = (): React.JSX.Element => {
   })
 
   const onCancel = (): void | null => {
+    setNetBackup(false)
     return console.log('test', userData)
   }
 
@@ -136,7 +142,7 @@ const NewBackup = (): React.JSX.Element => {
               style={styles.listBody}
             >
               {iconNames.map((iconName) => (
-                <li key={iconName} style={{ flexShrink: 0 }}>
+                <li title={iconName} key={iconName} style={{ flexShrink: 0 }}>
                   <ButtonForm size={50} iconName={iconName} onClick={() => selectIcon(iconName)} />{' '}
                   {/*добавишь функцию , если чел нажал на кнопку то получил имя желанной иконки  */}
                 </li>
