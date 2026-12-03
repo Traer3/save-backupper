@@ -97,7 +97,7 @@ const NewBackup = ({ setNetBackup }: NewBackupProps): React.JSX.Element => {
 
   const onCancel = (): void | null => {
     setNetBackup(false)
-    return console.log('test', userData)
+    return //console.log('test', userData)
   }
 
   const selectIcon = (iconName: string): void => {
@@ -144,7 +144,7 @@ const NewBackup = ({ setNetBackup }: NewBackupProps): React.JSX.Element => {
               {iconNames.map((iconName) => (
                 <li title={iconName} key={iconName} style={{ flexShrink: 0 }}>
                   <ButtonForm size={50} iconName={iconName} onClick={() => selectIcon(iconName)} />{' '}
-                  {/*добавишь функцию , если чел нажал на кнопку то получил имя желанной иконки  */} 
+                  {/*добавишь функцию , если чел нажал на кнопку то получил имя желанной иконки  */}
                 </li>
               ))}
             </ul>
