@@ -27,4 +27,16 @@ export function toolsIps(): void {
     })
     return Boolean(app.getLoginItemSettings().openAtLogin)
   })
+
+  ipcMain.handle('read-folder-icons', async () => {
+    toolsService.getIconsFolder()
+  })
+
+  ipcMain.handle('create-icon', async (_, iconPath: string, gameName: string) => {
+    await toolsService.createIcon(iconPath, gameName)
+  })
+
+  ipcMain.handle('get-icon-path', async (_, gameName: string) => {
+    return await toolsService.getIconPath(gameName)
+  })
 }

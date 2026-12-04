@@ -17,6 +17,9 @@ export interface CustomAPI {
   archiveAll: <T = unknown>() => Promise<T>
   zipEraserService: <T = unknown>() => Promise<T>
   createOfflineArchive: <T = unknown>(folderPath: string, gameName: string) => Promise<T>
+  readFolderIcons: <T = unknown>() => Promise<T>
+  createIcon: <T = unknown>(iconPath: string, gameName: string) => Promise<T>
+  getIconPath: <T = unknown>(gameName: string) => Promise<T>
 }
 
 declare global {

@@ -19,7 +19,11 @@ const api = {
   archiveAll: () => ipcRenderer.invoke('archive-all'),
   zipEraserService: () => ipcRenderer.invoke('zip-eraser-service'),
   createOfflineArchive: (folderPath: string, gameName: string) =>
-    ipcRenderer.invoke('create_offline_archive', folderPath, gameName)
+    ipcRenderer.invoke('create_offline_archive', folderPath, gameName),
+  readFolderIcons: () => ipcRenderer.invoke('read-folder-icons'),
+  createIcon: (iconPath: string, gameName: string) =>
+    ipcRenderer.invoke('create-icon', iconPath, gameName),
+  getIconPath: (gameName: string) => ipcRenderer.invoke('get-icon-path', gameName)
 }
 
 if (process.contextIsolated) {

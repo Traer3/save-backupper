@@ -1,10 +1,39 @@
 import { app } from 'electron'
-import { readFile, writeFile, access, rm, readdir } from 'fs/promises'
+import { readFile, writeFile, access, rm, readdir, mkdir, copyFile } from 'fs/promises'
 import path, { join } from 'path'
 
 export class ToolsService {
   getFilePath(fileName: string): string {
     return join(app.getPath('userData'), fileName)
+  }
+
+  async getIconsFolder(): Promise<string> {
+    const iconsFolderPath = join(app.getPath('userData'), 'icons')
+    await mkdir(iconsFolderPath, { recursive: true })
+    return iconsFolderPath
+  }
+
+  async createIcon(iconPath: string, gameName: string): Promise<void> {
+    const iconFolder = await this.getIconsFolder()
+    const newIconPath = join(iconFolder, `${gameName}.png`)
+    await copyFile(path.normalize(iconPath), newIconPath).catch((err) => {
+      throw new Error(`Error while creating icon: ${err}`)
+    })
+  }
+
+  async getIconPath(gameName: string): Promise<string> {
+    const cleanGameName = `${this.clearStr(gameName)}.png`
+    const iconFolderData = await readdir(await this.getIconsFolder())
+    if (!iconFolderData || iconFolderData.length === 0) return ''
+
+    const existedIcon = iconFolderData.find((file) => {
+      const cleanName = `${this.clearStr(file)}`
+      return cleanGameName === cleanName
+    })
+    if (!existedIcon) return ''
+
+    const iconPath = join(await this.getIconsFolder(), existedIcon)
+    return iconPath
   }
 
   async getFiles<T>(path: string): Promise<T | null> {

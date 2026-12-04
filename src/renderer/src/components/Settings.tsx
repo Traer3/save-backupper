@@ -70,12 +70,28 @@ const Settings = ({ setAuth, toggleOverlay }: SettingsProps): React.JSX.Element 
     changeAutoStart(!autoStartState)
   }
 
+  const { mutate: testFunction } = useMutation({
+    mutationFn: async () => {
+      //await window.api.readFolderIcons()
+      //await window.api.createIcon('C:\\Users\\traer\\Pictures\\allSmiles.png', 'DarkSouls II')
+      const iconPath = await window.api.getIconPath('DarkSoulsII')
+      console.log('iconPath: ', iconPath)
+    },
+    onSuccess: async () => {
+      console.log('ALL GOOD!')
+    },
+    onError: (err) => {
+      console.log(`Error in testFunction: `, err.message)
+    }
+  })
+
   const color = autoStartState ? 'green' : ''
   return (
     <div style={styles.mainBody}>
       <TextButton text="delete all current buckups" onClick={deleteAllBackups} />
       <TextButton text="Exit google" onClick={logout} />
       <TextButton text="start automatically" onClick={toggleAutoStart} backgroundColor={color} />
+      <TextButton text="test function" onClick={testFunction} />
     </div>
   )
 }
