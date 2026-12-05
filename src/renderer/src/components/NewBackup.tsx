@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import ButtonForm from '../ui/ButtonForm'
 import SaveForm from './SaveComponents/SaveForm'
 import SaveTextInfoForm from './SaveComponents/SaveTextInfoForm'
@@ -8,6 +8,8 @@ import SelectTime from '../components/TimeComponents/SelectTime'
 import { useQueryClient } from '@tanstack/react-query'
 import { useMutation } from '@tanstack/react-query'
 import HighlightProblemFrom from '../ui/HighlightProblem'
+// import FilePicker from '@renderer/ui/FilePicker'
+import SelectIcon from '@renderer/ui/SelectIcon'
 
 export interface UserData {
   gameName: string
@@ -29,35 +31,7 @@ const NewBackup = ({ setNetBackup }: NewBackupProps): React.JSX.Element => {
     iconName: ''
   })
   const [showIcons, setShowIcons] = useState(false)
-  const scrollRef = useRef<HTMLUListElement>(null)
   const [trigeredError, setTrigeredError] = useState<string>('')
-  const iconNames = [
-    'emptyTrash',
-    'fullTrash',
-    'mainLogo',
-    'darkSoulsI',
-    'darkSoulsII',
-    'darkSoulsIII',
-    'boodborne',
-    'eldenRing',
-    'noita',
-    'portal',
-    'portal2',
-    'prototype',
-    'prototype2',
-    'residentEvil2',
-    'sekiro',
-    'terraria',
-    'default'
-  ]
-
-  const handleWheel = (e: React.WheelEvent<HTMLUListElement>): void => {
-    if (scrollRef.current) {
-      if (e.deltaY !== 0) {
-        scrollRef.current.scrollLeft += e.deltaY
-      }
-    }
-  }
 
   const onShowIcons = (): void => {
     setShowIcons(!showIcons)
@@ -100,16 +74,6 @@ const NewBackup = ({ setNetBackup }: NewBackupProps): React.JSX.Element => {
     return //console.log('test', userData)
   }
 
-  const selectIcon = (iconName: string): void => {
-    setUserData((prev) => {
-      if (prev.iconName === 'default') return prev
-      return {
-        ...prev,
-        iconName: iconName
-      }
-    })
-    setShowIcons(false)
-  }
   const hasError = trigeredError.length > 0
 
   return (
@@ -134,21 +98,7 @@ const NewBackup = ({ setNetBackup }: NewBackupProps): React.JSX.Element => {
             />
             <SelectTime backupDelay={userData.backupDelay} setUserData={setUserData} />
           </div>
-          {showIcons && (
-            <ul
-              ref={scrollRef}
-              onWheel={handleWheel}
-              className="non-draggable"
-              style={styles.listBody}
-            >
-              {iconNames.map((iconName) => (
-                <li title={iconName} key={iconName} style={{ flexShrink: 0 }}>
-                  <ButtonForm size={50} iconName={iconName} onClick={() => selectIcon(iconName)} />{' '}
-                  {/*добавишь функцию , если чел нажал на кнопку то получил имя желанной иконки  */}
-                </li>
-              ))}
-            </ul>
-          )}
+          <SelectIcon showIcons={showIcons} setUserData={setUserData} setShowIcons={setShowIcons} />
           <div style={styles.buttonsAlign}>
             <ButtonHolder>
               <ButtonForm size={50} iconName="save" onClick={onSave} />

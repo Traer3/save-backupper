@@ -10,6 +10,7 @@ export interface CustomAPI {
   readUserData: <T = unknown>() => Promise<T>
   changeUserData: <T = unknown>(newData: string) => Promise<T>
   deleteUserDataItem: <T = unknown>(gameName: string) => Promise<T>
+  selectSystemFile: <T = unknown>() => Promise<T>
   selectBackupFolder: <T = unknown>() => Promise<T>
   openFolder: <T = unknown>(folderPath: string) => Promise<T>
   getAutoLaunch: <T = unknown>() => Promise<T>

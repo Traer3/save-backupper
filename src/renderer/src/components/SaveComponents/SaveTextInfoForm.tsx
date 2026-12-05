@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react'
-import ButtonForm from '../../ui/ButtonForm'
+// import ButtonForm from '../../ui/ButtonForm'
 import { UserData } from '../NewBackup'
 import { getFormattedData } from '../TimeComponents/FormatTime'
 import InputForm from '../../ui/InputForm'
 import { useDebounce } from '@renderer/useDebounce'
 import { useMutation } from '@tanstack/react-query'
+import FilePicker from '@renderer/ui/FilePicker'
 
 interface SaveTextInfoFormProps {
   savePath?: string
@@ -92,15 +93,14 @@ export default function SaveTextInfoForm({
 
   return (
     <>
-      <div title={savePath} style={styles.folderPosition}>
-        <InputForm
-          disabled={disableEdit}
-          placeholder={savePath}
-          value={savePath}
-          onChange={(e) => changePath(e.target.value)}
-        />
-        <ButtonForm size={25} iconName="folder" onClick={selectBackupPath} />
-      </div>
+      <FilePicker
+        onClick={selectBackupPath}
+        title={savePath}
+        savePath={savePath}
+        disableEdit={disableEdit}
+        changePath={changePath}
+      />
+
       {disableEdit ? (
         <InputForm
           disabled={true}
@@ -130,26 +130,26 @@ export default function SaveTextInfoForm({
   )
 }
 
-const styles: Record<string, React.CSSProperties> = {
-  folderPosition: {
-    width: '100%',
-    display: 'flex',
-    gap: 5
-  },
-  textStyle: {
-    padding: 5,
-    borderStyle: 'solid',
-    borderColor: '#97DEBF', //4C7DC0
-    borderWidth: 1,
-    borderRadius: 2,
-    width: '100%',
-    textAlign: 'start',
-    fontSize: 12,
-    fontWeight: 600,
-    color: '#EBF8E7',
-    textOverflow: 'ellipsis',
-    overflow: 'hidden',
-    userSelect: 'text',
-    backgroundColor: 'transparent'
-  }
-}
+// const styles: Record<string, React.CSSProperties> = {
+//   folderPosition: {
+//     width: '100%',
+//     display: 'flex',
+//     gap: 5
+//   },
+//   textStyle: {
+//     padding: 5,
+//     borderStyle: 'solid',
+//     borderColor: '#97DEBF', //4C7DC0
+//     borderWidth: 1,
+//     borderRadius: 2,
+//     width: '100%',
+//     textAlign: 'start',
+//     fontSize: 12,
+//     fontWeight: 600,
+//     color: '#EBF8E7',
+//     textOverflow: 'ellipsis',
+//     overflow: 'hidden',
+//     userSelect: 'text',
+//     backgroundColor: 'transparent'
+//   }
+// }

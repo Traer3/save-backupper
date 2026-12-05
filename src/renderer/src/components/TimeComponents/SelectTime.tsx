@@ -8,7 +8,7 @@ export interface SelectTimeProps {
 }
 
 const SelectTime = ({ backupDelay, setUserData }: SelectTimeProps): React.JSX.Element => {
-  console.log('backupDelay: ', backupDelay)
+  //console.log('backupDelay: ', backupDelay)
   const addTime = (timeInSeconds: number): void => {
     setUserData((prev) => ({
       ...prev,

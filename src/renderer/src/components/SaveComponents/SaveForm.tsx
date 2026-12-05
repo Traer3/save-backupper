@@ -28,14 +28,17 @@ const SaveForm = ({
       gameName: value
     }))
   }
+  
   return (
     <li
       title={isProblem ? undefined : name}
       style={{ ...styles.mainBody, backgroundColor: newBackground ? newBackground : '#2e346ebc' }}
     >
+
       <div style={styles.nameInputPosition}>
         <ButtonForm size={50} iconName={iconName} onClick={onClick} />
       </div>
+
       <div style={styles.holderDiv}>
         <input
           disabled={disableEdit}

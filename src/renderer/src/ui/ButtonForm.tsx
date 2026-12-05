@@ -81,7 +81,8 @@ const icons = {
 }
 
 function ButtonForm({ size, onClick, iconName, onRightClick, title }: ButtonFormProps): React.JSX.Element {
-  const IconName = iconName ? iconName :"default";
+  const fileUrl = `file:///${iconName?.replace(/\\/g, '/')}`
+  const IconName = iconName ? iconName : fileUrl;
   const handleMouseDown = (e: React.MouseEvent<HTMLButtonElement>): void => {
     if(e.button === 0){
       //left button
@@ -114,6 +115,7 @@ function ButtonForm({ size, onClick, iconName, onRightClick, title }: ButtonForm
     >
       <img
         src={icons[IconName] || icons.default}
+        alt={icons.default}
         style={{
           height: `clamp(24px, 15vw, ${size}px)`,
           width: `clamp(24px, 15vw, ${size}px)`,

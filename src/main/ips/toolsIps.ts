@@ -8,6 +8,10 @@ export function toolsIps(): void {
     return FileInfo
   })
 
+  ipcMain.handle('select-system-file', async () => {
+    return await systemFoldresService.selectSystemFile()
+  })
+
   ipcMain.handle('select-backup-folder', async () => {
     return await systemFoldresService.openSystemFolders()
   })

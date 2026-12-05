@@ -12,6 +12,7 @@ const api = {
   readUserData: () => ipcRenderer.invoke('read-user-data'),
   changeUserData: (newData: string) => ipcRenderer.invoke('change-user-data', newData),
   deleteUserDataItem: (gameName: string) => ipcRenderer.invoke('delete-user-data-item', gameName),
+  selectSystemFile: () => ipcRenderer.invoke('select-system-file'),
   selectBackupFolder: () => ipcRenderer.invoke('select-backup-folder'),
   openFolder: (folderPath: string) => ipcRenderer.invoke('open-folder', folderPath),
   getAutoLaunch: () => ipcRenderer.invoke('auto-launch:get'),
