@@ -35,12 +35,11 @@ import Terraria from '../../../../resources/Terraria.png'
 import DefaultIcon from '../../../../resources/defaultIcon.png'
 
 type ButtonFormProps = {
-  size?: number;
-  iconName?: string ;
+  size?: number
+  iconName?: string
   onClick?: () => void
   onRightClick?: () => void
   title?: string
-  //onRiht
 }
 
 const icons = {
@@ -59,7 +58,7 @@ const icons = {
   toggleOff: toggleOffIcon,
   toggleOn: toggleOnIcon,
   folder: folderIcon,
-  halfHour:halfHourIcon,
+  halfHour: halfHourIcon,
   oneHour: oneHourIcon,
   twelveHours: twelveHoursIcon,
   thirtyDays: thirtyDaysIcon,
@@ -80,26 +79,49 @@ const icons = {
   default: DefaultIcon
 }
 
-function ButtonForm({ size, onClick, iconName, onRightClick, title }: ButtonFormProps): React.JSX.Element {
-  const fileUrl = `file:///${iconName?.replace(/\\/g, '/')}`
-  const IconName = iconName ? iconName : fileUrl;
+function ButtonForm({
+  size,
+  onClick,
+  iconName,
+  onRightClick,
+  title
+}: ButtonFormProps): React.JSX.Element {
+   const dimension = `clamp(24px, 15vw, ${size}px)`
+  const resolvedIconName = iconName || 'default'
+  const isDataUrl = typeof iconName === 'string' && iconName.startsWith('data')
+  const iconSrc = isDataUrl ? iconName : (icons[resolvedIconName] ?? icons.default)
+
   const handleMouseDown = (e: React.MouseEvent<HTMLButtonElement>): void => {
-    if(e.button === 0){
+    if (e.button === 0) {
       //left button
       onClick?.()
-    }else if (e.button === 2) {
+    } else if (e.button === 2) {
       //right button
       onRightClick?.()
     }
   }
+ 
+  const imageElement = (
+    <img
+      src={iconSrc}
+      alt={icons.default}
+      style={{
+        height: dimension,
+        width: dimension,
+        flexShrink: 0,
+        objectFit: 'contain',
+        padding: 0
+      }}
+    />
+  )
   return (
     <button
       title={title}
       style={{
-        width:`clamp(24px, 15vw, ${size}px)`, //height: size,
-        height:`clamp(24px, 15vw, ${size}px)`,//width: size,
-        flexShrink:0,
-        objectFit:'contain',
+        width: dimension, //height: size,
+        height: dimension, //width: size,
+        flexShrink: 0,
+        objectFit: 'contain',
         backgroundColor: '#4C7DC0',
         borderStyle: 'solid',
         borderColor: '#97DEBF',
@@ -107,23 +129,15 @@ function ButtonForm({ size, onClick, iconName, onRightClick, title }: ButtonForm
         borderRadius: 3,
         cursor: 'pointer',
         padding: 0,
+        display: 'inline-flex',
+        alignItems: 'center',
+        justifyContent: 'center'
       }}
       //onClick={onClick}
       onMouseDown={handleMouseDown}
       onContextMenu={(e) => e.preventDefault()}
-      
     >
-      <img
-        src={icons[IconName] || icons.default}
-        alt={icons.default}
-        style={{
-          height: `clamp(24px, 15vw, ${size}px)`,
-          width: `clamp(24px, 15vw, ${size}px)`,
-          flexShrink:0,
-          objectFit:'contain',
-          padding: 0
-        }}
-      />
+      {imageElement}
     </button>
   )
 }

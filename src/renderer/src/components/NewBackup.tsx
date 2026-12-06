@@ -24,6 +24,7 @@ interface NewBackupProps {
 
 const NewBackup = ({ setNetBackup }: NewBackupProps): React.JSX.Element => {
   const queryClient = useQueryClient()
+  const [iconPreview, setIconPreview] = useState<string | null>(null)
   const [userData, setUserData] = useState<UserData>({
     gameName: 'DarkSouls II',
     gamePath: 'save path',
@@ -52,11 +53,17 @@ const NewBackup = ({ setNetBackup }: NewBackupProps): React.JSX.Element => {
     await window.api.changeUserData(newFormat)
   }
 
+  const saveNewIcon = async (): Promise<void> => {
+    if (!iconPreview) return
+    await window.api.createIcon(iconPreview, userData.gameName)
+  }
+
   const { mutate: onSave, isPending: isLoading } = useMutation({
     mutationFn: async () => {
       if (!userData.gamePath || userData.gamePath === 'save path') return null
       console.log('save path : ', userData.gamePath)
       await writeInfo()
+      await saveNewIcon()
       return await onTriggerSave(userData.gamePath)
     },
     onSuccess: async () => {
@@ -75,6 +82,7 @@ const NewBackup = ({ setNetBackup }: NewBackupProps): React.JSX.Element => {
   }
 
   const hasError = trigeredError.length > 0
+  const currentIcon = iconPreview !== null ? iconPreview : userData.iconName
 
   return (
     <div className="non-draggable" style={styles.mainBody}>
@@ -86,7 +94,7 @@ const NewBackup = ({ setNetBackup }: NewBackupProps): React.JSX.Element => {
             newBackground="#4C7DC0"
             onClick={onShowIcons}
             setUserData={setUserData}
-            iconName={userData.iconName}
+            iconName={currentIcon}
           />
           <div style={styles.formHolder}>
             <SaveTextInfoForm
@@ -98,7 +106,11 @@ const NewBackup = ({ setNetBackup }: NewBackupProps): React.JSX.Element => {
             />
             <SelectTime backupDelay={userData.backupDelay} setUserData={setUserData} />
           </div>
-          <SelectIcon showIcons={showIcons} setUserData={setUserData} setShowIcons={setShowIcons} />
+          <SelectIcon
+            showIcons={showIcons}
+            setUserData={setUserData}
+            setIconPreview={setIconPreview}
+          />
           <div style={styles.buttonsAlign}>
             <ButtonHolder>
               <ButtonForm size={50} iconName="save" onClick={onSave} />

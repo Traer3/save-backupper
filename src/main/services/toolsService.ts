@@ -1,5 +1,5 @@
 import { app } from 'electron'
-import { readFile, writeFile, access, rm, readdir, mkdir, copyFile } from 'fs/promises'
+import { readFile, writeFile, access, rm, readdir, mkdir } from 'fs/promises'
 import path, { join } from 'path'
 
 export class ToolsService {
@@ -14,11 +14,23 @@ export class ToolsService {
   }
 
   async createIcon(iconPath: string, gameName: string): Promise<void> {
-    const iconFolder = await this.getIconsFolder()
-    const newIconPath = join(iconFolder, `${gameName}.png`)
-    await copyFile(path.normalize(iconPath), newIconPath).catch((err) => {
-      throw new Error(`Error while creating icon: ${err}`)
-    })
+    const match = iconPath.match(/^data:image\/([a-zA-Z0-9+.-]+);base64,(.+)$/)
+    if (!match) {
+      throw new Error(`Unknown format data url`)
+    }
+    const rawExt = match[1].toLowerCase()
+    const ext = rawExt === 'jpeg' ? 'jpg' : rawExt
+    const base64Data = match[2]
+    const buffer = Buffer.from(base64Data, 'base64')
+
+    const iconsDir = await this.getIconsFolder()
+    // const newIconPath = join(iconFolder, `${gameName}.png`)
+    const safeFileName = `${gameName}.${ext}`
+    const targetPath = path.join(iconsDir, safeFileName)
+    await writeFile(targetPath, buffer)
+    // await copyFile(path.normalize(iconPath), newIconPath).catch((err) => {
+    //   throw new Error(`Error while creating icon: ${err}`)
+    // })
   }
 
   async getIconPath(gameName: string): Promise<string> {
