@@ -33,13 +33,11 @@ const iconNames = [
 const SelectIcon = ({
   showIcons,
   setUserData,
-  //setShowIcons,
   setIconPreview
 }: SelectIconProps): React.JSX.Element => {
   const [selectedFile, setSelectedFile] = useState<File | null>(null)
   const [previewUrl, setPreviewUrl] = useState<string | null>(null)
 
-  // const [iconPath, setIconPath] = useState<string>('')
   const scrollRef = useRef<HTMLUListElement>(null)
   const handleWheel = (e: React.WheelEvent<HTMLUListElement>): void => {
     if (scrollRef.current) {
