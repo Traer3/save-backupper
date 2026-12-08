@@ -1,8 +1,6 @@
 import { useRef, useState } from 'react'
 import ButtonForm from './ButtonForm'
-// import FilePicker from './FilePicker'
 import { UserData } from '../components/NewBackup'
-// import { useMutation } from '@tanstack/react-query'
 
 interface SelectIconProps {
   showIcons: boolean
@@ -59,40 +57,6 @@ const SelectIcon = ({
     //setShowIcons(false)
   }
 
-  // const { mutate: selectIconPath } = useMutation({
-  //   mutationFn: async () => {
-  //     //   if (iconPath.length > 0) {
-  //     //     await window.api.openFolder(iconPath)
-  //     const result = await window.api.selectSystemFile<string | null>()
-  //     if (!result || result.length === 0 || !setUserData) return
-  //     console.log('result: ', result)
-  //     setIconPath(result)
-  //     setUserData((prev) => {
-  //       return {
-  //         ...prev,
-  //         iconName: result
-  //       }
-  //     })
-  //   },
-  //   onError: (err) => {
-  //     console.log(`Error in selectIconPath: `, err.message)
-  //   }
-  // })
-
-  // const changePath = (value: string): void => {
-  //   console.log('value: ', value)
-  //   setIconPath(value)
-  //   if (!iconPath?.trim()) return
-  //   setUserData((prev) => {
-  //     //if (prev.iconName === 'default') return prev
-  //     return {
-  //       ...prev,
-  //       iconName: value
-  //     }
-  //   })
-  //   setShowIcons(false)
-  // }
-
   const handleFileChange = (file: File | null): void => {
     console.log(selectedFile)
     setSelectedFile(file)
@@ -137,37 +101,6 @@ const SelectIcon = ({
               </li>
             ))}
           </ul>
-          {/* <div style={{ padding: 5 }}>
-            <FilePicker
-              onClick={selectIconPath}
-              title={'select your icon'}
-              savePath={iconPath}
-              disableEdit={false}
-              changePath={changePath}
-            />
-          </div> */}
-
-          {/* <label
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 8,
-              padding: '6px 12px',
-              borderRadius: 6,
-              cursor: 'pointer'
-            }}
-          >
-            <ButtonForm size={25} iconName="folder" isFile={true}/>
-            <input
-              type="file"
-              accept="image/png,image/jpeg,image/webp,image/jpg"
-              style={{display: 'none'}}
-              onChange={(e) => {
-                const file = e.target.files?.[0] ?? null
-                handleFileChange(file)
-              }}
-            />
-          </label> */}
 
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
             <ButtonForm size={25} iconName="folder" onClick={handleOpenFilePicker} />
