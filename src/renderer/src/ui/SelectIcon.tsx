@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import ButtonForm from './ButtonForm'
 import { UserData } from '../components/NewBackup'
+import TextButton from './TextButton'
 
 interface SelectIconProps {
   showIcons: boolean
@@ -34,7 +35,6 @@ const SelectIcon = ({
   setIconPreview
 }: SelectIconProps): React.JSX.Element => {
   const [selectedFile, setSelectedFile] = useState<File | null>(null)
-  const [previewUrl, setPreviewUrl] = useState<string | null>(null)
 
   const scrollRef = useRef<HTMLUListElement>(null)
   const handleWheel = (e: React.WheelEvent<HTMLUListElement>): void => {
@@ -46,35 +46,31 @@ const SelectIcon = ({
   }
 
   const selectIcon = (iconName: string): void => {
-    console.log('iconName: ', iconName)
     setUserData((prev) => {
-      //if (prev.iconName === 'default') return prev
       return {
         ...prev,
         iconName: iconName
       }
     })
-    //setShowIcons(false)
   }
 
   const handleFileChange = (file: File | null): void => {
     console.log(selectedFile)
     setSelectedFile(file)
     if (!file) {
-      setPreviewUrl(null)
+      setIconPreview(null)
       return
     }
 
     const reader = new FileReader()
     reader.onload = () => {
       if (typeof reader.result === 'string') {
-        setPreviewUrl(reader.result)
         setIconPreview(reader.result)
       }
     }
     reader.onerror = () => {
       console.error(`Error reading file:`, reader.error)
-      setPreviewUrl(null)
+      setIconPreview(null)
     }
     reader.readAsDataURL(file as unknown as globalThis.Blob)
   }
@@ -87,7 +83,7 @@ const SelectIcon = ({
   return (
     <>
       {showIcons && (
-        <>
+        <div style={styles.mainBody}>
           <ul
             ref={scrollRef}
             onWheel={handleWheel}
@@ -96,35 +92,29 @@ const SelectIcon = ({
           >
             {iconNames.map((iconName) => (
               <li title={iconName} key={iconName} style={{ flexShrink: 0 }}>
-                <ButtonForm size={50} iconName={iconName} onClick={() => selectIcon(iconName)} />{' '}
-                {/*добавишь функцию , если чел нажал на кнопку то получил имя желанной иконки  */}
+                <ButtonForm size={50} iconName={iconName} onClick={() => selectIcon(iconName)} />
               </li>
             ))}
           </ul>
 
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
-            <ButtonForm size={25} iconName="folder" onClick={handleOpenFilePicker} />
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept="image/png,image/jpeg,image/webp,image/jpg"
-              style={{ display: 'none' }}
-              onChange={(e) => {
-                const file = e.target.files?.[0] ?? null
-                handleFileChange(file)
-                e.target.value = ''
-              }}
-            />
+          <div style={styles.customIconBody}>
+            <TextButton text="Select your icon . . .  " onClick={handleOpenFilePicker} />
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+              <ButtonForm size={30} iconName="folder" onClick={handleOpenFilePicker} />
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/png,image/jpeg,image/webp,image/jpg"
+                style={{ display: 'none' }}
+                onChange={(e) => {
+                  const file = e.target.files?.[0] ?? null
+                  handleFileChange(file)
+                  e.target.value = ''
+                }}
+              />
+            </div>
           </div>
-
-          {previewUrl && (
-            <img
-              src={previewUrl}
-              alt="дефолт"
-              style={{ width: 64, height: 64, objectFit: 'contain' }}
-            />
-          )}
-        </>
+        </div>
       )}
     </>
   )
@@ -133,19 +123,11 @@ const SelectIcon = ({
 export default SelectIcon
 const styles: Record<string, React.CSSProperties> = {
   mainBody: {
-    //display:'flex',
+    margin: 5,
     borderStyle: 'solid',
-    borderColor: '#4C7DC0',
+    borderColor: '#97DEBF',
     borderWidth: 1,
-    borderRadius: 3,
-    backgroundColor: '#4C7DC0'
-    //padding: 0,
-  },
-  formHolder: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: 5,
-    padding: 5
+    borderRadius: 3
   },
   listBody: {
     display: 'flex',
@@ -153,18 +135,15 @@ const styles: Record<string, React.CSSProperties> = {
     overflowX: 'auto',
     overflowY: 'hidden',
     padding: 5,
-    //width: '100%',
     gap: 5,
     listStyle: 'none',
     boxSizing: 'border-box',
-    borderStyle: 'solid',
-    borderColor: '#97DEBF',
-    borderWidth: 1,
-    borderRadius: 3,
     margin: 5
   },
-  buttonsAlign: {
-    paddingLeft: 20,
-    paddingRight: 20
+  customIconBody: {
+    display: 'flex',
+    justifyContent: 'center',
+    gap: 20,
+    padding: 5
   }
 }

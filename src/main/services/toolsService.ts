@@ -18,19 +18,15 @@ export class ToolsService {
     if (!match) {
       throw new Error(`Unknown format data url`)
     }
-    const rawExt = match[1].toLowerCase()
-    const ext = rawExt === 'jpeg' ? 'jpg' : rawExt
+    // const rawExt = match[1].toLowerCase()
+    // const ext = rawExt === 'jpeg' ? 'jpg' : rawExt
     const base64Data = match[2]
     const buffer = Buffer.from(base64Data, 'base64')
 
     const iconsDir = await this.getIconsFolder()
-    // const newIconPath = join(iconFolder, `${gameName}.png`)
-    const safeFileName = `${gameName}.${ext}`
+    const safeFileName = `${gameName}.png`
     const targetPath = path.join(iconsDir, safeFileName)
     await writeFile(targetPath, buffer)
-    // await copyFile(path.normalize(iconPath), newIconPath).catch((err) => {
-    //   throw new Error(`Error while creating icon: ${err}`)
-    // })
   }
 
   async getIconPath(gameName: string): Promise<string> {

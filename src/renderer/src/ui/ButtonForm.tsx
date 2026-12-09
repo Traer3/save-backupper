@@ -86,11 +86,28 @@ function ButtonForm({
   onRightClick,
   title
 }: ButtonFormProps): React.JSX.Element {
-   const dimension = `clamp(24px, 15vw, ${size}px)`
-  const resolvedIconName = iconName || 'default'
-  const isDataUrl = typeof iconName === 'string' && iconName.startsWith('data')
-  const iconSrc = isDataUrl ? iconName : (icons[resolvedIconName] ?? icons.default)
+  const dimension = `clamp(24px, 15vw, ${size}px)`
 
+  console.log('iconName: ', iconName, "typeof iconName: ", typeof iconName)
+  const trimmedIconName = typeof iconName === 'string' ? iconName.trim() : ''
+  const isDataUrl = trimmedIconName.startsWith('data:')
+  const isBuiltInIcon = Boolean(trimmedIconName) && trimmedIconName in icons
+  
+  let iconSrc = icons.default
+  if(isDataUrl) {
+    iconSrc = trimmedIconName
+  } else if (isBuiltInIcon) {
+    iconSrc = icons[trimmedIconName]
+  } else if (trimmedIconName) {
+    const hasExt = /\.(png|jpe?g|webp)$/i.test(trimmedIconName)
+    const fileName = hasExt ? trimmedIconName : `${trimmedIconName}.png`
+    iconSrc = `app-icon://icon/${encodeURIComponent(fileName)}`
+  }
+
+  console.log('iconSrc: ', iconSrc)
+  
+
+  
   const handleMouseDown = (e: React.MouseEvent<HTMLButtonElement>): void => {
     if (e.button === 0) {
       //left button
@@ -103,14 +120,14 @@ function ButtonForm({
  
   const imageElement = (
     <img
-      src={iconSrc}
+      src={iconSrc} //iconSrc
       alt={icons.default}
       style={{
         height: dimension,
         width: dimension,
         flexShrink: 0,
         objectFit: 'contain',
-        padding: 0
+        padding: 0.5
       }}
     />
   )
@@ -118,8 +135,8 @@ function ButtonForm({
     <button
       title={title}
       style={{
-        width: dimension, //height: size,
-        height: dimension, //width: size,
+        width: dimension,
+        height: dimension,
         flexShrink: 0,
         objectFit: 'contain',
         backgroundColor: '#4C7DC0',

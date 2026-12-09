@@ -8,6 +8,7 @@ import { filesServiceIps } from './ips/filesServiceIps'
 import { backupUploaderIps } from './ips/backupUploaderIps'
 import { getInfoIps } from './ips/getInfoIps'
 import { toolsIps } from './ips/toolsIps'
+import { registerIconProtocol } from './inconProtocol'
 
 let mainWindow: BrowserWindow | null = null
 let tray: Tray | null = null
@@ -117,6 +118,8 @@ app.whenReady().then(() => {
     optimizer.watchWindowShortcuts(window)
   })
   ipcMain.on('ping', () => console.log('pong'))
+
+  registerIconProtocol()
 
   authorizationIps()
   driverSeriviceIps()
