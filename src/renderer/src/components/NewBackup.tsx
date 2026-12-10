@@ -133,7 +133,6 @@ const styles: Record<string, React.CSSProperties> = {
     borderWidth: 1,
     borderRadius: 3,
     backgroundColor: '#4C7DC0'
-    //padding: 0,
   },
   formHolder: {
     display: 'flex',
