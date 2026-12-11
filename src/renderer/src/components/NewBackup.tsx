@@ -127,7 +127,6 @@ export default NewBackup
 
 const styles: Record<string, React.CSSProperties> = {
   mainBody: {
-    //display:'flex',
     borderStyle: 'solid',
     borderColor: '#4C7DC0',
     borderWidth: 1,
