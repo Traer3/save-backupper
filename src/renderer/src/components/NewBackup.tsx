@@ -145,7 +145,7 @@ const styles: Record<string, React.CSSProperties> = {
     overflowX: 'auto',
     overflowY: 'hidden',
     padding: 5,
-    //width: '100%',
+
     gap: 5,
     listStyle: 'none',
     boxSizing: 'border-box',
