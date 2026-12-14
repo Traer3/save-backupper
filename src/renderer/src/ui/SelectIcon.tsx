@@ -104,7 +104,7 @@ const SelectIcon = ({
               <input
                 ref={fileInputRef}
                 type="file"
-                accept="image/png,image/jpeg,image/webp,image/jpg" 
+                accept="image/png,image/jpeg,image/webp,image/jpg"
                 style={{ display: 'none' }}
                 onChange={(e) => {
                   const file = e.target.files?.[0] ?? null
