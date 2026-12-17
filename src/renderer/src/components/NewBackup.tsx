@@ -78,7 +78,7 @@ const NewBackup = ({ setNetBackup }: NewBackupProps): React.JSX.Element => {
 
   const onCancel = (): void | null => {
     setNetBackup(false)
-    return 
+    return //console.log('test', userData)
   }
 
   const hasError = trigeredError.length > 0

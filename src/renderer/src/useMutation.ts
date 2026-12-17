@@ -55,7 +55,6 @@ export function useMutation<TData = unknown, TBody = unknown>(
     },
     [url, method]
   )
-
   const reset = useCallback(() => setState({ data: null, error: null, loading: false }), [])
   return { ...state, mutate, reset }
 }
