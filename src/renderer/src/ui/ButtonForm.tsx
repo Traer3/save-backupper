@@ -88,7 +88,7 @@ function ButtonForm({
 }: ButtonFormProps): React.JSX.Element {
   const dimension = `clamp(24px, 15vw, ${size}px)`
 
-  console.log('iconName: ', iconName, "typeof iconName: ", typeof iconName)
+  // console.log('iconName: ', iconName, "typeof iconName: ", typeof iconName)
   const trimmedIconName = typeof iconName === 'string' ? iconName.trim() : ''
   const isDataUrl = trimmedIconName.startsWith('data:')
   const isBuiltInIcon = Boolean(trimmedIconName) && trimmedIconName in icons
@@ -97,14 +97,16 @@ function ButtonForm({
   if(isDataUrl) {
     iconSrc = trimmedIconName
   } else if (isBuiltInIcon) {
+    console.log("isBuiltInIcon: ", isBuiltInIcon)
     iconSrc = icons[trimmedIconName]
   } else if (trimmedIconName) {
+    console.log("trimmedIconName: ", trimmedIconName)
     const hasExt = /\.(png|jpe?g|webp)$/i.test(trimmedIconName)
     const fileName = hasExt ? trimmedIconName : `${trimmedIconName}.png`
     iconSrc = `app-icon://icon/${encodeURIComponent(fileName)}`
   }
 
-  console.log('iconSrc: ', iconSrc)
+  //console.log('iconSrc: ', iconSrc)
   
 
   
@@ -120,7 +122,7 @@ function ButtonForm({
  
   const imageElement = (
     <img
-      src={iconSrc} //iconSrc
+      src={iconSrc}
       alt={icons.default}
       style={{
         height: dimension,

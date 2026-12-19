@@ -35,7 +35,7 @@ const SaveForm = ({
       style={{ ...styles.mainBody, backgroundColor: newBackground ? newBackground : '#2e346ebc' }}
     >
       <div style={styles.nameInputPosition}>
-        <ButtonForm size={50} iconName={iconName} onClick={onClick} />
+        <ButtonForm size={50} iconName={iconName} onClick={onClick} /> 
       </div>
 
       <div style={styles.holderDiv}>
