@@ -17,7 +17,7 @@ interface BackupperMainProps {
 type ActiveOverlay = 'backupAll' | 'archiveAll' | 'settings' | 'terminal' | null
 const BackupperMain = ({ setAuthorized }: BackupperMainProps): React.JSX.Element => {
   const [activeOverlay, setActiveOverlay] = useState<ActiveOverlay>(null)
-  const [newBackup, setNetBackup] = useState(false)
+  const [newBackup, setNewBackup] = useState(false)
   const [problem, setProblem] = useState<boolean>(false)
   const [editedUserData, setEditedUserData] = useState<UserData[] | null>(null)
 
@@ -116,7 +116,7 @@ const BackupperMain = ({ setAuthorized }: BackupperMainProps): React.JSX.Element
               }}
             />
             <ButtonForm size={35} iconName="terminal" onClick={() => toggleOverlay('terminal')} />
-            <ButtonForm size={35} iconName="addCircle" onClick={() => setNetBackup(!newBackup)} />
+            <ButtonForm size={35} iconName="addCircle" onClick={() => setNewBackup(!newBackup)} />
             <ButtonForm
               size={35}
               iconName="archive"
@@ -131,7 +131,7 @@ const BackupperMain = ({ setAuthorized }: BackupperMainProps): React.JSX.Element
         {renderActiveOverlay()}
 
         {newBackup ? (
-          <NewBackup setNetBackup={setNetBackup} />
+          <NewBackup setNewBackup={setNewBackup} />
         ) : (
           <HighlightProblemFrom problem="Archiving all backups..." isProblem={problem}>
             <SaveListForm>

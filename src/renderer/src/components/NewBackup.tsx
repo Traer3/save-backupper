@@ -19,10 +19,10 @@ export interface UserData {
 }
 
 interface NewBackupProps {
-  setNetBackup: React.Dispatch<React.SetStateAction<boolean>>
+  setNewBackup: React.Dispatch<React.SetStateAction<boolean>>
 }
 
-const NewBackup = ({ setNetBackup }: NewBackupProps): React.JSX.Element => {
+const NewBackup = ({ setNewBackup }: NewBackupProps): React.JSX.Element => {
   const queryClient = useQueryClient()
   const [iconPreview, setIconPreview] = useState<string | null>(null)
   const [userData, setUserData] = useState<UserData>({
@@ -70,6 +70,7 @@ const NewBackup = ({ setNetBackup }: NewBackupProps): React.JSX.Element => {
       await queryClient.invalidateQueries({
         queryKey: ['userData']
       })
+      setNewBackup(false)
     },
     onError: (err) => {
       setTrigeredError(err.message)
@@ -77,7 +78,7 @@ const NewBackup = ({ setNetBackup }: NewBackupProps): React.JSX.Element => {
   })
 
   const onCancel = (): void | null => {
-    setNetBackup(false)
+    setNewBackup(false)
     return
   }
 

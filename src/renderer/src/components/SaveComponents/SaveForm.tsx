@@ -29,13 +29,15 @@ const SaveForm = ({
     }))
   }
 
+  console.log('GameName: ', name, 'iconName: ', iconName)
+
   return (
     <li
       title={isProblem ? undefined : name}
       style={{ ...styles.mainBody, backgroundColor: newBackground ? newBackground : '#2e346ebc' }}
     >
       <div style={styles.nameInputPosition}>
-        <ButtonForm size={50} iconName={iconName} onClick={onClick} /> 
+        <ButtonForm size={50} iconName={iconName} onClick={onClick} />
       </div>
 
       <div style={styles.holderDiv}>

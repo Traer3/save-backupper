@@ -63,19 +63,19 @@ const icons = {
   twelveHours: twelveHoursIcon,
   thirtyDays: thirtyDaysIcon,
   oneMonth: oneMonthIcon,
-  darkSoulsI: DarkSoulsI,
-  darkSoulsII: DarkSoulsII,
-  darkSoulsIII: DarkSoulsIII,
-  boodborne: Bloodborne,
-  eldenRing: EldenRing,
-  noita: Noita,
-  portal: Portal,
-  portal2: Portal2,
-  prototype: Prototype,
-  prototype2: Prototype2,
-  residentEvil2: ResidentEvil2,
-  sekiro: Sekiro,
-  terraria: Terraria,
+  // darkSoulsI: DarkSoulsI,
+  // darkSoulsII: DarkSoulsII,
+  // darkSoulsIII: DarkSoulsIII,
+  // boodborne: Bloodborne,
+  // eldenRing: EldenRing,
+  // noita: Noita,
+  // portal: Portal,
+  // portal2: Portal2,
+  // prototype: Prototype,
+  // prototype2: Prototype2,
+  // residentEvil2: ResidentEvil2,
+  // sekiro: Sekiro,
+  // terraria: Terraria,
   default: DefaultIcon
 }
 
@@ -88,26 +88,22 @@ function ButtonForm({
 }: ButtonFormProps): React.JSX.Element {
   const dimension = `clamp(24px, 15vw, ${size}px)`
 
-  // console.log('iconName: ', iconName, "typeof iconName: ", typeof iconName)
-  const trimmedIconName = typeof iconName === 'string' ? iconName.trim() : ''
-  const isDataUrl = trimmedIconName.startsWith('data:')
-  const isBuiltInIcon = Boolean(trimmedIconName) && trimmedIconName in icons
-  
-  let iconSrc = icons.default
-  if(isDataUrl) {
-    iconSrc = trimmedIconName
-  } else if (isBuiltInIcon) {
-    console.log("isBuiltInIcon: ", isBuiltInIcon)
-    iconSrc = icons[trimmedIconName]
-  } else if (trimmedIconName) {
-    console.log("trimmedIconName: ", trimmedIconName)
-    const hasExt = /\.(png|jpe?g|webp)$/i.test(trimmedIconName)
-    const fileName = hasExt ? trimmedIconName : `${trimmedIconName}.png`
-    iconSrc = `app-icon://icon/${encodeURIComponent(fileName)}`
+  let iconSrc
+  if(iconName?.length === 0 || iconName === ''){
+    iconSrc = icons['default']
   }
+  if(iconName){
 
-  //console.log('iconSrc: ', iconSrc)
-  
+    const isUIicon = icons[iconName]
+    if(!isUIicon){
+      const customIconName = `${iconName}.png`
+      const customIcon = `app-icon://icon/${encodeURIComponent(customIconName)}`
+      iconSrc = customIcon
+    }else{
+      iconSrc = isUIicon
+    }
+
+  }
 
   
   const handleMouseDown = (e: React.MouseEvent<HTMLButtonElement>): void => {
