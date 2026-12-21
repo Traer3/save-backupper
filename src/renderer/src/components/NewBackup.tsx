@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import ButtonForm from '../ui/ButtonForm'
 import SaveForm from './SaveComponents/SaveForm'
 import SaveTextInfoForm from './SaveComponents/SaveTextInfoForm'
@@ -38,6 +38,11 @@ const NewBackup = ({ setNewBackup }: NewBackupProps): React.JSX.Element => {
     setShowIcons(!showIcons)
   }
 
+  const gameName = useRef(userData.gameName)
+  useEffect(() => {
+    gameName.current = userData.gameName
+  }, [userData])
+
   const onTriggerSave = async (savePath: string): Promise<boolean> => {
     try {
       return await window.api.backupUploader<boolean>(savePath, userData.gameName)
@@ -61,16 +66,20 @@ const NewBackup = ({ setNewBackup }: NewBackupProps): React.JSX.Element => {
   const { mutate: onSave, isPending: isLoading } = useMutation({
     mutationFn: async () => {
       if (!userData.gamePath || userData.gamePath === 'save path') return null
-      console.log('save path : ', userData.gamePath)
-      await writeInfo()
-      await saveNewIcon()
-      return await onTriggerSave(userData.gamePath)
+      if (!userData.iconName || userData.iconName === '') {
+        console.log('iconName empty')
+        return
+      }
+      console.log('userDataON SAVE : ', userData)
+      // await writeInfo()
+      // await saveNewIcon()
+      // return await onTriggerSave(userData.gamePath)
     },
     onSuccess: async () => {
-      await queryClient.invalidateQueries({
-        queryKey: ['userData']
-      })
-      setNewBackup(false)
+      // await queryClient.invalidateQueries({
+      //   queryKey: ['userData']
+      // })
+      //setNewBackup(false)
     },
     onError: (err) => {
       setTrigeredError(err.message)
@@ -84,6 +93,8 @@ const NewBackup = ({ setNewBackup }: NewBackupProps): React.JSX.Element => {
 
   const hasError = trigeredError.length > 0
   const currentIcon = iconPreview !== null ? iconPreview : userData.iconName
+
+  //console.log("setUserData: ", userData)
 
   return (
     <div className="non-draggable" style={styles.mainBody}>
@@ -108,6 +119,7 @@ const NewBackup = ({ setNewBackup }: NewBackupProps): React.JSX.Element => {
             <SelectTime backupDelay={userData.backupDelay} setUserData={setUserData} />
           </div>
           <SelectIcon
+            gameName={gameName.current}
             showIcons={showIcons}
             setUserData={setUserData}
             setIconPreview={setIconPreview}

@@ -88,24 +88,40 @@ function ButtonForm({
 }: ButtonFormProps): React.JSX.Element {
   const dimension = `clamp(24px, 15vw, ${size}px)`
 
+  const checkCustomIcon = (customIcon: string): boolean => {
+        const trimmedIconName = typeof customIcon === 'string' ? customIcon.trim() : ''
+        const isDataUrl = trimmedIconName.startsWith('data:')
+        return isDataUrl
+  }
+
+  const loadCustomIcon = (iconName: string): string => {
+    const customIconName = `${iconName}.png`
+    const customIcon = `app-icon://icon/${encodeURIComponent(customIconName)}`
+    return customIcon
+  }
+
   let iconSrc
   if(iconName?.length === 0 || iconName === ''){
     iconSrc = icons['default']
   }
+
   if(iconName){
 
     const isUIicon = icons[iconName]
     if(!isUIicon){
-      const customIconName = `${iconName}.png`
-      const customIcon = `app-icon://icon/${encodeURIComponent(customIconName)}`
-      iconSrc = customIcon
+      const currentCustomIcon = checkCustomIcon(iconName)
+      if(currentCustomIcon){
+        iconSrc = iconName
+      }else{
+        iconSrc = loadCustomIcon(iconName)
+      }
+     
     }else{
       iconSrc = isUIicon
     }
 
   }
 
-  
   const handleMouseDown = (e: React.MouseEvent<HTMLButtonElement>): void => {
     if (e.button === 0) {
       //left button
@@ -123,9 +139,11 @@ function ButtonForm({
       style={{
         height: dimension,
         width: dimension,
+        borderWidth: 1,
+        borderRadius: 3,
         flexShrink: 0,
         objectFit: 'contain',
-        padding: 0.5
+        padding: 1
       }}
     />
   )

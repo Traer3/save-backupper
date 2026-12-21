@@ -29,7 +29,7 @@ const SaveForm = ({
     }))
   }
 
-  console.log('GameName: ', name, 'iconName: ', iconName)
+  // console.log('GameName: ', name, 'iconName: ', iconName)
 
   return (
     <li

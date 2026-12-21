@@ -4,6 +4,7 @@ import { UserData } from '../components/NewBackup'
 import TextButton from './TextButton'
 
 interface SelectIconProps {
+  gameName: string
   showIcons: boolean
   setUserData: React.Dispatch<React.SetStateAction<UserData>>
   setIconPreview: React.Dispatch<React.SetStateAction<string | null>>
@@ -16,7 +17,7 @@ const iconNames = [
   'darkSoulsI',
   'darkSoulsII',
   'darkSoulsIII',
-  'boodborne',
+  'bloodborne',
   'eldenRing',
   'noita',
   'portal',
@@ -26,10 +27,12 @@ const iconNames = [
   'residentEvil2',
   'sekiro',
   'terraria',
+  'Sloooop',
   'default'
 ]
 
 const SelectIcon = ({
+  gameName,
   showIcons,
   setUserData,
   setIconPreview
@@ -46,6 +49,7 @@ const SelectIcon = ({
   }
 
   const selectIcon = (iconName: string): void => {
+    //console.log('selectIcon', iconName)
     setUserData((prev) => {
       return {
         ...prev,
@@ -55,7 +59,7 @@ const SelectIcon = ({
   }
 
   const handleFileChange = (file: File | null): void => {
-    console.log(selectedFile)
+    //console.log(selectedFile)
     setSelectedFile(file)
     if (!file) {
       setIconPreview(null)
@@ -66,6 +70,7 @@ const SelectIcon = ({
     reader.onload = () => {
       if (typeof reader.result === 'string') {
         setIconPreview(reader.result)
+        selectIcon(gameName)
       }
     }
     reader.onerror = () => {
