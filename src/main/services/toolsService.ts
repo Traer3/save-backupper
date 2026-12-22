@@ -44,6 +44,15 @@ export class ToolsService {
     return iconPath
   }
 
+  async icons(): Promise<[]> {
+    const iconsDir = await this.getIconsFolder()
+    const icons = (await this.getFiles(iconsDir)) as []
+    if (!icons) {
+      return []
+    }
+    return icons
+  }
+
   async getFiles<T>(path: string): Promise<T | null> {
     try {
       const bufferData = await readdir(path)

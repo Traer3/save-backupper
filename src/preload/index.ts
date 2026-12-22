@@ -24,7 +24,8 @@ const api = {
   readFolderIcons: () => ipcRenderer.invoke('read-folder-icons'),
   createIcon: (iconPath: string, gameName: string) =>
     ipcRenderer.invoke('create-icon', iconPath, gameName),
-  getIconPath: (gameName: string) => ipcRenderer.invoke('get-icon-path', gameName)
+  getIconPath: (gameName: string) => ipcRenderer.invoke('get-icon-path', gameName),
+  icons: () => ipcRenderer.invoke('icons')
 }
 
 if (process.contextIsolated) {

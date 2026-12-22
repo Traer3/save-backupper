@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import ButtonForm from '../ui/ButtonForm'
 import SaveForm from './SaveComponents/SaveForm'
 import SaveTextInfoForm from './SaveComponents/SaveTextInfoForm'
@@ -8,7 +8,6 @@ import SelectTime from '../components/TimeComponents/SelectTime'
 import { useQueryClient } from '@tanstack/react-query'
 import { useMutation } from '@tanstack/react-query'
 import HighlightProblemFrom from '../ui/HighlightProblem'
-// import FilePicker from '@renderer/ui/FilePicker'
 import SelectIcon from '@renderer/ui/SelectIcon'
 
 export interface UserData {
@@ -38,11 +37,6 @@ const NewBackup = ({ setNewBackup }: NewBackupProps): React.JSX.Element => {
     setShowIcons(!showIcons)
   }
 
-  const gameName = useRef(userData.gameName)
-  useEffect(() => {
-    gameName.current = userData.gameName
-  }, [userData])
-
   const onTriggerSave = async (savePath: string): Promise<boolean> => {
     try {
       return await window.api.backupUploader<boolean>(savePath, userData.gameName)
@@ -58,9 +52,19 @@ const NewBackup = ({ setNewBackup }: NewBackupProps): React.JSX.Element => {
     await window.api.changeUserData(newFormat)
   }
 
+  const checkCustomIcon = (customIcon: string): boolean => {
+    const trimmedIconName = typeof customIcon === 'string' ? customIcon.trim() : ''
+    const isDataUrl = trimmedIconName.startsWith('data:')
+    return isDataUrl
+  }
+
   const saveNewIcon = async (): Promise<void> => {
-    if (!iconPreview) return
-    await window.api.createIcon(iconPreview, userData.gameName)
+    if (iconPreview) {
+      const customIcon = checkCustomIcon(iconPreview)
+      if (customIcon) {
+        await window.api.createIcon(iconPreview, userData.gameName)
+      }
+    }
   }
 
   const { mutate: onSave, isPending: isLoading } = useMutation({
@@ -71,15 +75,15 @@ const NewBackup = ({ setNewBackup }: NewBackupProps): React.JSX.Element => {
         return
       }
       console.log('userDataON SAVE : ', userData)
-      // await writeInfo()
-      // await saveNewIcon()
-      // return await onTriggerSave(userData.gamePath)
+      await writeInfo()
+      await saveNewIcon()
+      return await onTriggerSave(userData.gamePath)
     },
     onSuccess: async () => {
-      // await queryClient.invalidateQueries({
-      //   queryKey: ['userData']
-      // })
-      //setNewBackup(false)
+      await queryClient.invalidateQueries({
+        queryKey: ['userData']
+      })
+      setNewBackup(false)
     },
     onError: (err) => {
       setTrigeredError(err.message)
@@ -92,9 +96,7 @@ const NewBackup = ({ setNewBackup }: NewBackupProps): React.JSX.Element => {
   }
 
   const hasError = trigeredError.length > 0
-  const currentIcon = iconPreview !== null ? iconPreview : userData.iconName
-
-  //console.log("setUserData: ", userData)
+  const currentIcon = iconPreview !== null ? iconPreview : 'default'
 
   return (
     <div className="non-draggable" style={styles.mainBody}>
@@ -118,12 +120,7 @@ const NewBackup = ({ setNewBackup }: NewBackupProps): React.JSX.Element => {
             />
             <SelectTime backupDelay={userData.backupDelay} setUserData={setUserData} />
           </div>
-          <SelectIcon
-            gameName={gameName.current}
-            showIcons={showIcons}
-            setUserData={setUserData}
-            setIconPreview={setIconPreview}
-          />
+          {showIcons && <SelectIcon setIconPreview={setIconPreview} />}
           <div style={styles.buttonsAlign}>
             <ButtonHolder>
               <ButtonForm size={50} iconName="save" onClick={onSave} />

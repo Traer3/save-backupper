@@ -33,7 +33,11 @@ export function toolsIps(): void {
   })
 
   ipcMain.handle('read-folder-icons', async () => {
-    toolsService.getIconsFolder()
+    return await toolsService.getIconsFolder()
+  })
+
+  ipcMain.handle('icons', async () => {
+    return await toolsService.icons()
   })
 
   ipcMain.handle('create-icon', async (_, iconPath: string, gameName: string) => {

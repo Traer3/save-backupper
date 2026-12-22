@@ -25,7 +25,8 @@ const SaveForm = ({
     if (disableEdit || !setUserData) return
     setUserData((prev) => ({
       ...prev,
-      gameName: value
+      gameName: value,
+      iconName: value
     }))
   }
 

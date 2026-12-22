@@ -21,6 +21,7 @@ export interface CustomAPI {
   readFolderIcons: <T = unknown>() => Promise<T>
   createIcon: <T = unknown>(iconPath: string, gameName: string) => Promise<T>
   getIconPath: <T = unknown>(gameName: string) => Promise<T>
+  icons: <T = unknown>() => Promise<T>
 }
 
 declare global {
