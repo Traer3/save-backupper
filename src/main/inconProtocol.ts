@@ -17,7 +17,6 @@ export async function registerIconProtocol(): Promise<void> {
       return new Response(`Bad Request: ${err}`, { status: 400 })
     }
 
-    // console.log("fileName: ", fileName)
     const safeName = path.basename(fileName)
     const fullPath = path.join(iconsDir, safeName)
 
