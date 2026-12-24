@@ -25,7 +25,8 @@ const api = {
   createIcon: (iconPath: string, gameName: string) =>
     ipcRenderer.invoke('create-icon', iconPath, gameName),
   getIconPath: (gameName: string) => ipcRenderer.invoke('get-icon-path', gameName),
-  icons: () => ipcRenderer.invoke('icons')
+  icons: () => ipcRenderer.invoke('icons'),
+  uploadCustomIcons: () => ipcRenderer.invoke('upload-custom-icons-service')
 }
 
 if (process.contextIsolated) {

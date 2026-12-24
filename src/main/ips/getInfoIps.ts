@@ -23,4 +23,8 @@ export function getInfoIps(): void {
   ipcMain.handle('zip-eraser-service', async () => {
     return await activeService.zipEraser()
   })
+
+  ipcMain.handle('upload-custom-icons-service', async () => {
+    return await activeService.uploadCustomIcons()
+  })
 }

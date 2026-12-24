@@ -39,6 +39,15 @@ const BackupperMain = ({ setAuthorized }: BackupperMainProps): React.JSX.Element
     refetchInterval: 1000 * 60 * 60 * 12
   })
 
+  const { data: uploadCustomIcons } = useQuery({
+    queryKey: ['uploadCustomIcons'],
+    queryFn: async (): Promise<string | null> => {
+      return await window.api.uploadCustomIcons()
+    },
+    staleTime: 1000 * 60 * 60 * 12,
+    refetchInterval: 1000 * 60 * 60 * 12
+  })
+
   //полная хуйня , но работает , потом исправлю
   const archiveAllBackup = async (): Promise<void> => {
     setProblem(true)
@@ -97,7 +106,7 @@ const BackupperMain = ({ setAuthorized }: BackupperMainProps): React.JSX.Element
       case 'settings':
         return <Settings setAuth={setAuthorized} toggleOverlay={() => setActiveOverlay(null)} />
       case 'terminal':
-        return <Terminal lastZip={lastZip} />
+        return <Terminal lastZip={lastZip} iconsSate={uploadCustomIcons} />
       default:
         return null
     }

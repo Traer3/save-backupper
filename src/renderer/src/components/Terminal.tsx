@@ -3,15 +3,18 @@ import TextButton from '../ui/TextButton'
 
 interface TerminalProps {
   lastZip?: string | null
+  iconsSate?: string | null
 }
 
-const Terminal = ({ lastZip }: TerminalProps): React.JSX.Element => {
+const Terminal = ({ lastZip, iconsSate }: TerminalProps): React.JSX.Element => {
   //    const queryClient = useQueryClient()
   //     const lastZip = queryClient.getQueryData<string | null>(['zipEraser'])
   const tempZipState = lastZip ? lastZip : '...'
+  const customIconsState = iconsSate ? iconsSate : '...'
   return (
     <div style={styles.mainBody}>
       <TextButton text={tempZipState} />
+      <TextButton text={customIconsState} />
     </div>
   )
 }

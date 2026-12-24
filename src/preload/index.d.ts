@@ -22,6 +22,7 @@ export interface CustomAPI {
   createIcon: <T = unknown>(iconPath: string, gameName: string) => Promise<T>
   getIconPath: <T = unknown>(gameName: string) => Promise<T>
   icons: <T = unknown>() => Promise<T>
+  uploadCustomIcons: <T = unknown>() => Promise<T>
 }
 
 declare global {
