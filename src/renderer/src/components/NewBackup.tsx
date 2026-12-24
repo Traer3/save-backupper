@@ -75,7 +75,7 @@ const NewBackup = ({ setNewBackup }: NewBackupProps): React.JSX.Element => {
         return
       }
       console.log('userDataON SAVE : ', userData)
-      await writeInfo()
+      await writeInfo() 
       await saveNewIcon()
       return await onTriggerSave(userData.gamePath)
     },
