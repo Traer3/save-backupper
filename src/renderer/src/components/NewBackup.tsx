@@ -23,7 +23,7 @@ interface NewBackupProps {
 
 const NewBackup = ({ setNewBackup }: NewBackupProps): React.JSX.Element => {
   const queryClient = useQueryClient()
-  const [iconPreview, setIconPreview] = useState<string | null>(null)
+  // const [iconPreview, setIconPreview] = useState<string | null>(null)
   const [userData, setUserData] = useState<UserData>({
     gameName: 'DarkSouls II',
     gamePath: 'save path',
@@ -33,7 +33,19 @@ const NewBackup = ({ setNewBackup }: NewBackupProps): React.JSX.Element => {
   const [showIcons, setShowIcons] = useState(false)
   const [trigeredError, setTrigeredError] = useState<string>('')
 
+  const changeUserData = (key: string, newData: string): void => {
+    setUserData((prev) => {
+      //console.log('key: ', key, ' ', 'prev[key]: ', prev[key], 'newData: ', newData)
+      if (prev[key] === newData) return prev
+      return {
+        ...prev,
+        [key]: newData
+      }
+    })
+  }
+
   const onShowIcons = (): void => {
+    // changeUserData('gameName', 'Test1')
     setShowIcons(!showIcons)
   }
 
@@ -47,9 +59,25 @@ const NewBackup = ({ setNewBackup }: NewBackupProps): React.JSX.Element => {
   }
 
   const writeInfo = async (): Promise<void> => {
+    let newFormat = ''
     if (userData.backupDelay === '0') throw new Error(`Im not that fast`)
-    const newFormat = JSON.stringify(userData)
+    if (!userData.gamePath || userData.gamePath === 'save path')
+      throw new Error(`gamePath is empty`)
+    if (!userData.iconName || userData.iconName === '') throw new Error(`iconName empty`)
+    console.log('iconName: ', userData.iconName)
+    if (userData.iconName.startsWith('data:')) {
+      newFormat = JSON.stringify({
+        gameName: userData.gameName,
+        gamePath: userData.gamePath,
+        backupDelay: userData.backupDelay,
+        iconName: userData.gameName
+      })
+      await window.api.changeUserData(newFormat)
+      return
+    }
+    newFormat = JSON.stringify(userData)
     await window.api.changeUserData(newFormat)
+    return
   }
 
   const checkCustomIcon = (customIcon: string): boolean => {
@@ -59,10 +87,10 @@ const NewBackup = ({ setNewBackup }: NewBackupProps): React.JSX.Element => {
   }
 
   const saveNewIcon = async (): Promise<void> => {
-    if (iconPreview) {
-      const customIcon = checkCustomIcon(iconPreview)
+    if (userData.iconName) {
+      const customIcon = checkCustomIcon(userData.iconName)
       if (customIcon) {
-        await window.api.createIcon(iconPreview, userData.gameName)
+        await window.api.createIcon(userData.iconName, userData.gameName)
       }
     }
   }
@@ -75,7 +103,7 @@ const NewBackup = ({ setNewBackup }: NewBackupProps): React.JSX.Element => {
         return
       }
       console.log('userDataON SAVE : ', userData)
-      await writeInfo() 
+      await writeInfo()
       await saveNewIcon()
       return await onTriggerSave(userData.gamePath)
     },
@@ -96,7 +124,7 @@ const NewBackup = ({ setNewBackup }: NewBackupProps): React.JSX.Element => {
   }
 
   const hasError = trigeredError.length > 0
-  const currentIcon = iconPreview !== null ? iconPreview : 'default'
+  // const currentIcon = iconPreview !== null ? iconPreview : 'default'
 
   return (
     <div className="non-draggable" style={styles.mainBody}>
@@ -108,7 +136,7 @@ const NewBackup = ({ setNewBackup }: NewBackupProps): React.JSX.Element => {
             newBackground="#4C7DC0"
             onClick={onShowIcons}
             setUserData={setUserData}
-            iconName={currentIcon}
+            iconName={userData.iconName} //iconName={currentIcon}
           />
           <div style={styles.formHolder}>
             <SaveTextInfoForm
@@ -120,7 +148,7 @@ const NewBackup = ({ setNewBackup }: NewBackupProps): React.JSX.Element => {
             />
             <SelectTime backupDelay={userData.backupDelay} setUserData={setUserData} />
           </div>
-          {showIcons && <SelectIcon setIconPreview={setIconPreview} />}
+          {showIcons && <SelectIcon changeUserData={changeUserData} />}
           <div style={styles.buttonsAlign}>
             <ButtonHolder>
               <ButtonForm size={50} iconName="save" onClick={onSave} />

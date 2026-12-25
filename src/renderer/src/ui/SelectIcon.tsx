@@ -4,12 +4,13 @@ import TextButton from './TextButton'
 import { useQuery } from '@tanstack/react-query'
 
 interface SelectIconProps {
-  setIconPreview: React.Dispatch<React.SetStateAction<string | null>>
+  // setIconPreview: React.Dispatch<React.SetStateAction<string | null>>
+  changeUserData: (key: string, newData: string) => void
 }
 
 const UIicons = ['emptyTrash', 'fullTrash', 'mainLogo', 'default']
 
-const SelectIcon = ({ setIconPreview }: SelectIconProps): React.JSX.Element => {
+const SelectIcon = ({ changeUserData }: SelectIconProps): React.JSX.Element => {
   const [selectedFile, setSelectedFile] = useState<File | null>(null)
   const scrollRef = useRef<HTMLUListElement>(null)
 
@@ -26,7 +27,7 @@ const SelectIcon = ({ setIconPreview }: SelectIconProps): React.JSX.Element => {
     }
   })
 
-  console.log(icons)
+  // console.log(icons)
 
   const handleWheel = (e: React.WheelEvent<HTMLUListElement>): void => {
     if (scrollRef.current) {
@@ -40,19 +41,22 @@ const SelectIcon = ({ setIconPreview }: SelectIconProps): React.JSX.Element => {
     console.log(selectedFile)
     setSelectedFile(file)
     if (!file) {
-      setIconPreview(null)
+      changeUserData('iconName', '')
+      //setIconPreview(null)
       return
     }
 
     const reader = new FileReader()
     reader.onload = () => {
       if (typeof reader.result === 'string') {
-        setIconPreview(reader.result)
+        changeUserData('iconName', reader.result)
+        // setIconPreview(reader.result)
       }
     }
     reader.onerror = () => {
       console.error(`Error reading file:`, reader.error)
-      setIconPreview(null)
+      changeUserData('iconName', '')
+      // setIconPreview(null)
     }
     reader.readAsDataURL(file as unknown as globalThis.Blob)
   }
@@ -67,7 +71,11 @@ const SelectIcon = ({ setIconPreview }: SelectIconProps): React.JSX.Element => {
       <ul ref={scrollRef} onWheel={handleWheel} className="non-draggable" style={styles.listBody}>
         {icons?.map((iconName) => (
           <li title={iconName} key={iconName} style={{ flexShrink: 0 }}>
-            <ButtonForm size={50} iconName={iconName} onClick={() => setIconPreview(iconName)} />
+            <ButtonForm
+              size={50}
+              iconName={iconName}
+              onClick={() => changeUserData('iconName', iconName)}
+            />
           </li>
         ))}
       </ul>
