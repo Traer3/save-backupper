@@ -23,6 +23,7 @@ export interface CustomAPI {
   getIconPath: <T = unknown>(gameName: string) => Promise<T>
   icons: <T = unknown>() => Promise<T>
   uploadCustomIcons: <T = unknown>() => Promise<T>
+  clearCache: <T = unknown>() => Promise<T>
 }
 
 declare global {

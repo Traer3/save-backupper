@@ -1,4 +1,4 @@
-import { app, ipcMain } from 'electron'
+import { app, BrowserWindow, ipcMain, session } from 'electron'
 import { toolsService } from '../services/toolsService'
 import { systemFoldresService } from '../services/systemFoldresService'
 
@@ -46,5 +46,16 @@ export function toolsIps(): void {
 
   ipcMain.handle('get-icon-path', async (_, gameName: string) => {
     return await toolsService.getIconPath(gameName)
+  })
+
+  ipcMain.handle('clear-cache', async (event) => {
+    const ses = session.defaultSession
+    await ses.clearCache()
+    await ses.clearStorageData({
+      storages: ['cachestorage', 'serviceworkers']
+    })
+    const win = BrowserWindow.fromWebContents(event.sender)
+    win?.webContents.reloadIgnoringCache()
+    console.log('cache cleared!')
   })
 }

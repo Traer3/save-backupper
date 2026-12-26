@@ -91,6 +91,9 @@ const NewBackup = ({ setNewBackup }: NewBackupProps): React.JSX.Element => {
       const customIcon = checkCustomIcon(userData.iconName)
       if (customIcon) {
         await window.api.createIcon(userData.iconName, userData.gameName)
+        await queryClient.invalidateQueries({
+          queryKey: ['uploadCustomIcons']
+        })
       }
     }
   }
@@ -105,6 +108,7 @@ const NewBackup = ({ setNewBackup }: NewBackupProps): React.JSX.Element => {
       console.log('userDataON SAVE : ', userData)
       await writeInfo()
       await saveNewIcon()
+      await window.api.clearCache()
       return await onTriggerSave(userData.gamePath)
     },
     onSuccess: async () => {

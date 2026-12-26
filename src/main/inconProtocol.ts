@@ -5,7 +5,7 @@ import { pathToFileURL } from 'url'
 
 export async function registerIconProtocol(): Promise<void> {
   const iconsDir = await toolsService.getIconsFolder()
-  protocol.handle('app-icon', (request) => {
+  protocol.handle('app-icon', async (request) => {
     const parsedUrl = new URL(request.url)
 
     const rawName =
@@ -25,7 +25,22 @@ export async function registerIconProtocol(): Promise<void> {
     if (!resolvedFile.startsWith(resolvedDir)) {
       return new Response('Forbidden', { status: 403 })
     }
-
     return net.fetch(pathToFileURL(resolvedFile).toString())
+
+    //если не сохранять кэш, то хуйня подвисает
+    // const response = await net.fetch(pathToFileURL(resolvedFile).toString(), {
+    //   cache: 'no-cache'
+    // })
+
+    // const headers = new Headers(response.headers)
+    // headers.set('Cache-Control', 'no-store, no-cache, must-revalidate')
+    // headers.delete('ETag')
+    // headers.delete('Last-Modified')
+
+    // return new Response(response.body, {
+    //   status: response.status,
+    //   statusText: response.statusText,
+    //   headers
+    // })
   })
 }

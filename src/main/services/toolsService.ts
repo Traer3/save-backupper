@@ -1,6 +1,7 @@
 import { app } from 'electron'
 import { readFile, writeFile, access, rm, readdir, mkdir } from 'fs/promises'
 import path, { join } from 'path'
+import { driverSerivice } from './googleDiskService'
 
 export class ToolsService {
   getFilePath(fileName: string): string {
@@ -25,6 +26,24 @@ export class ToolsService {
 
     const iconsDir = await this.getIconsFolder()
     const safeFileName = `${gameName}.png`
+    const existedIcons = await this.icons()
+    const iconWithSameName = existedIcons.find((icon) => {
+      return icon === safeFileName
+    })
+    if (iconWithSameName) {
+      console.log('Deleting old icon in drive')
+      // console.log('safeFileName: ', safeFileName, ' ', 'iconWithSameName: ', iconWithSameName)
+      const mainFolderId = await driverSerivice.getOrCreateAppFolder()
+      const driveIconsId = await driverSerivice.createSubFolder(mainFolderId, 'icons')
+      const driveIconsContent = await driverSerivice.folderFilesInfo(driveIconsId)
+      if (driveIconsContent.length === 0) return
+      const uploadedIconsMap = new Map(driveIconsContent.map((icon) => [icon.name, icon]))
+      const uploadedIconData = uploadedIconsMap.get(iconWithSameName)
+      if (!uploadedIconData?.id) return
+      // console.log('uploadedIconData: ', uploadedIconData?.id)
+      await driverSerivice.deleteInDrive(uploadedIconData?.id)
+    }
+    console.log('Writing new icon')
     const targetPath = path.join(iconsDir, safeFileName)
     await writeFile(targetPath, buffer)
   }
