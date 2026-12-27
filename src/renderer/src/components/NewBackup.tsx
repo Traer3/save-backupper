@@ -19,9 +19,10 @@ export interface UserData {
 
 interface NewBackupProps {
   setNewBackup: React.Dispatch<React.SetStateAction<boolean>>
+  bumpIconVersion: (gamePath: string) => void
 }
 
-const NewBackup = ({ setNewBackup }: NewBackupProps): React.JSX.Element => {
+const NewBackup = ({ setNewBackup, bumpIconVersion }: NewBackupProps): React.JSX.Element => {
   const queryClient = useQueryClient()
   // const [iconPreview, setIconPreview] = useState<string | null>(null)
   const [userData, setUserData] = useState<UserData>({
@@ -94,6 +95,7 @@ const NewBackup = ({ setNewBackup }: NewBackupProps): React.JSX.Element => {
         await queryClient.invalidateQueries({
           queryKey: ['uploadCustomIcons']
         })
+        bumpIconVersion(userData.gamePath)
       }
     }
   }
@@ -108,7 +110,7 @@ const NewBackup = ({ setNewBackup }: NewBackupProps): React.JSX.Element => {
       console.log('userDataON SAVE : ', userData)
       await writeInfo()
       await saveNewIcon()
-      await window.api.clearCache()
+      //await window.api.clearCache()
       return await onTriggerSave(userData.gamePath)
     },
     onSuccess: async () => {

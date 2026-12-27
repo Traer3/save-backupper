@@ -16,6 +16,7 @@ interface BackupperMainProps {
 }
 type ActiveOverlay = 'backupAll' | 'archiveAll' | 'settings' | 'terminal' | null
 const BackupperMain = ({ setAuthorized }: BackupperMainProps): React.JSX.Element => {
+  const [iconVersions, setIconVersions] = useState<Record<string, number>>({})
   const [activeOverlay, setActiveOverlay] = useState<ActiveOverlay>(null)
   const [newBackup, setNewBackup] = useState(false)
   const [problem, setProblem] = useState<boolean>(false)
@@ -112,6 +113,13 @@ const BackupperMain = ({ setAuthorized }: BackupperMainProps): React.JSX.Element
     }
   }
 
+  const bumpIconVersion = (gamePath: string): void => {
+    setIconVersions((prev) => ({
+      ...prev,
+      [gamePath]: (prev[gamePath] ?? 0) + 1
+    }))
+  }
+
   return (
     <Loading loading={isLoading} loadingStyle={true}>
       <div className="non-draggable" style={styles.mainBody}>
@@ -140,20 +148,25 @@ const BackupperMain = ({ setAuthorized }: BackupperMainProps): React.JSX.Element
         {renderActiveOverlay()}
 
         {newBackup ? (
-          <NewBackup setNewBackup={setNewBackup} />
+          <NewBackup setNewBackup={setNewBackup} bumpIconVersion={bumpIconVersion}/>
         ) : (
           <HighlightProblemFrom problem="Archiving all backups..." isProblem={problem}>
             <SaveListForm>
-              {userData?.map((obj) => (
-                <div key={obj.gamePath}>
-                  <SaveFile
-                    gameName={obj.gameName}
-                    savePath={obj.gamePath}
-                    backupDelay={obj.backupDelay}
-                    iconName={obj.iconName}
-                  />
-                </div>
-              ))}
+              {userData?.map((obj) => {
+                const version = iconVersions[obj.gamePath] ?? 0
+                console.log('version: ', version)
+                return (
+                  <div key={obj.gamePath}>
+                    <SaveFile
+                      key={`${obj.gamePath}: ${version}`}
+                      gameName={obj.gameName}
+                      savePath={obj.gamePath}
+                      backupDelay={obj.backupDelay}
+                      iconName={obj.iconName}
+                    />
+                  </div>
+                )
+              })}
             </SaveListForm>
           </HighlightProblemFrom>
         )}
