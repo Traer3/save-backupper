@@ -24,7 +24,6 @@ interface NewBackupProps {
 
 const NewBackup = ({ setNewBackup, bumpIconVersion }: NewBackupProps): React.JSX.Element => {
   const queryClient = useQueryClient()
-  // const [iconPreview, setIconPreview] = useState<string | null>(null)
   const [userData, setUserData] = useState<UserData>({
     gameName: 'DarkSouls II',
     gamePath: 'save path',
