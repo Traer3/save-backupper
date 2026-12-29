@@ -31,7 +31,7 @@ export class ToolsService {
       return icon === safeFileName
     })
     if (iconWithSameName) {
-      console.log('Deleting old icon in drive')
+      //console.log('Deleting old icon in drive')
       // console.log('safeFileName: ', safeFileName, ' ', 'iconWithSameName: ', iconWithSameName)
       const mainFolderId = await driverSerivice.getOrCreateAppFolder()
       const driveIconsId = await driverSerivice.createSubFolder(mainFolderId, 'icons')
@@ -43,7 +43,7 @@ export class ToolsService {
       // console.log('uploadedIconData: ', uploadedIconData?.id)
       await driverSerivice.deleteInDrive(uploadedIconData?.id)
     }
-    console.log('Writing new icon')
+    //console.log('Writing new icon')
     const targetPath = path.join(iconsDir, safeFileName)
     await writeFile(targetPath, buffer)
   }

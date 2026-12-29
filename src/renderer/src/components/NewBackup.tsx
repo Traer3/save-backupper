@@ -94,9 +94,20 @@ const NewBackup = ({ setNewBackup, bumpIconVersion }: NewBackupProps): React.JSX
         await queryClient.invalidateQueries({
           queryKey: ['uploadCustomIcons']
         })
-        bumpIconVersion(userData.gamePath)
+        //bumpIconVersion(userData.gamePath)
       }
     }
+  }
+
+  const resetIconImg = (): void => {
+    //бляяяяяяя еблан , ты же локальную хуйню меняешь , нужно закинуть userData в state и уже его по имени находить и менять
+
+    // changeUserData('iconName', 'default')
+    // console.log(`Icon img is now DEFAULT`)
+    // setTimeout(() => {
+    //   changeUserData('iconName', `${userData.gameName}`)
+    //   console.log(`Icon img is ${userData.gameName}`)
+    // }, 2000)
   }
 
   const { mutate: onSave, isPending: isLoading } = useMutation({
@@ -117,6 +128,7 @@ const NewBackup = ({ setNewBackup, bumpIconVersion }: NewBackupProps): React.JSX
         queryKey: ['userData']
       })
       setNewBackup(false)
+      resetIconImg()
     },
     onError: (err) => {
       setTrigeredError(err.message)

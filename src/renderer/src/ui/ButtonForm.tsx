@@ -53,6 +53,25 @@ const icons = {
   default: DefaultIcon
 }
 
+const uiIconMap: Record<string, string> = icons
+function resolveIconSrc(iconName?: string, iconVersion?: number): string {
+  const trimmed = typeof iconName === 'string' ? iconName.trim() : ''
+  if (!trimmed) {
+    return icons.default
+  }
+  if (trimmed.startsWith('data:')){
+    return trimmed
+  }
+  if(Object.prototype.hasOwnProperty.call(uiIconMap,trimmed)){
+    return uiIconMap[trimmed]
+  }
+
+  const hasExt = /\.(png|jpe?g|webp)$/i.test(trimmed)
+  const fileName = hasExt ? trimmed : `${trimmed}.png`
+  const baseUrl = `app-icon://icon/${encodeURIComponent(fileName)}`
+  return iconVersion ? `${baseUrl}?v={${iconVersion}` : baseUrl
+}
+
 function ButtonForm({
   size,
   onClick,
@@ -61,40 +80,7 @@ function ButtonForm({
   title
 }: ButtonFormProps): React.JSX.Element {
   const dimension = `clamp(24px, 15vw, ${size}px)`
-
-   const checkCustomIcon = (customIcon: string): boolean => {
-        const trimmedIconName = typeof customIcon === 'string' ? customIcon.trim() : ''
-        const isDataUrl = trimmedIconName.startsWith('data:')
-        return isDataUrl
-  }
-
-  const loadCustomIcon = (iconName: string): string => {
-    const customIconName = `${iconName}.png`
-    const customIcon = `app-icon://icon/${encodeURIComponent(customIconName)}`
-    return customIcon
-  }
-
-  let iconSrc
-  if(iconName?.length === 0 || iconName === ''){
-    iconSrc = icons['default']
-  }
-
-  if(iconName){
-
-    const isUIicon = icons[iconName]
-    if(!isUIicon){
-      const currentCustomIcon = checkCustomIcon(iconName)
-      if(currentCustomIcon){
-        iconSrc = iconName
-      }else{
-        iconSrc = loadCustomIcon(iconName)
-      }
-     
-    }else{
-      iconSrc = isUIicon
-    }
-
-  }
+  const iconSrc = resolveIconSrc(iconName)
 
   const handleMouseDown = (e: React.MouseEvent<HTMLButtonElement>): void => {
     if (e.button === 0) {

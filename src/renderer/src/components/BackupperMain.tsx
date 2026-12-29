@@ -154,7 +154,7 @@ const BackupperMain = ({ setAuthorized }: BackupperMainProps): React.JSX.Element
             <SaveListForm>
               {userData?.map((obj) => {
                 const version = iconVersions[obj.gamePath] ?? 0
-                console.log('version: ', version)
+                //console.log('version: ', version)
                 return (
                   <div key={obj.gamePath}>
                     <SaveFile
