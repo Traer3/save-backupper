@@ -9,6 +9,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { useMutation } from '@tanstack/react-query'
 import HighlightProblemFrom from '../ui/HighlightProblem'
 import SelectIcon from '@renderer/ui/SelectIcon'
+import { useIconVersions } from '@renderer/IconVersionsContext'
 
 export interface UserData {
   gameName: string
@@ -23,6 +24,7 @@ interface NewBackupProps {
 }
 
 const NewBackup = ({ setNewBackup, bumpIconVersion }: NewBackupProps): React.JSX.Element => {
+  const { bumpVersion } = useIconVersions()
   const queryClient = useQueryClient()
   const [userData, setUserData] = useState<UserData>({
     gameName: 'DarkSouls II',
@@ -94,20 +96,9 @@ const NewBackup = ({ setNewBackup, bumpIconVersion }: NewBackupProps): React.JSX
         await queryClient.invalidateQueries({
           queryKey: ['uploadCustomIcons']
         })
-        //bumpIconVersion(userData.gamePath)
+        bumpIconVersion(userData.gamePath)
       }
     }
-  }
-
-  const resetIconImg = (): void => {
-    //бляяяяяяя еблан , ты же локальную хуйню меняешь , нужно закинуть userData в state и уже его по имени находить и менять
-
-    // changeUserData('iconName', 'default')
-    // console.log(`Icon img is now DEFAULT`)
-    // setTimeout(() => {
-    //   changeUserData('iconName', `${userData.gameName}`)
-    //   console.log(`Icon img is ${userData.gameName}`)
-    // }, 2000)
   }
 
   const { mutate: onSave, isPending: isLoading } = useMutation({
@@ -128,7 +119,7 @@ const NewBackup = ({ setNewBackup, bumpIconVersion }: NewBackupProps): React.JSX
         queryKey: ['userData']
       })
       setNewBackup(false)
-      resetIconImg()
+      bumpVersion(userData.gameName)
     },
     onError: (err) => {
       setTrigeredError(err.message)

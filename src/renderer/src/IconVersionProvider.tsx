@@ -1,5 +1,5 @@
-import { createContext, useContext, useState } from 'react'
-
+import { useState } from 'react'
+import { IconVersionsContext } from './IconVersionsContext'
 
 export function IconVersionsProvider({
   children
@@ -20,12 +20,4 @@ export function IconVersionsProvider({
       {children}
     </IconVersionsContext.Provider>
   )
-}
-
-export function useIconVersions(): IconVersionsContextValue {
-  const ctx = useContext(IconVersionsContext)
-  if (!ctx) {
-    throw new Error(`useIconVersion must be used inside Provider`)
-  }
-  return ctx
 }

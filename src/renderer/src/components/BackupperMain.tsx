@@ -148,7 +148,7 @@ const BackupperMain = ({ setAuthorized }: BackupperMainProps): React.JSX.Element
         {renderActiveOverlay()}
 
         {newBackup ? (
-          <NewBackup setNewBackup={setNewBackup} bumpIconVersion={bumpIconVersion}/>
+          <NewBackup setNewBackup={setNewBackup} bumpIconVersion={bumpIconVersion} />
         ) : (
           <HighlightProblemFrom problem="Archiving all backups..." isProblem={problem}>
             <SaveListForm>

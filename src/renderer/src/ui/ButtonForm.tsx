@@ -20,10 +20,13 @@ import twelveHoursIcon from '../../../../resources/twelveHoursIcon.png'
 import thirtyDaysIcon from '../../../../resources/thirtyDaysIcon.png'
 import oneMonthIcon from '../../../../resources/oneMonthIcon.png'
 import DefaultIcon from '../../../../resources/defaultIcon.png'
+import { useContext } from 'react'
+import { IconVersionsContext } from '@renderer/IconVersionsContext'
 
 type ButtonFormProps = {
   size?: number
   iconName?: string
+  iconVersion?: number,
   onClick?: () => void
   onRightClick?: () => void
   title?: string
@@ -69,18 +72,24 @@ function resolveIconSrc(iconName?: string, iconVersion?: number): string {
   const hasExt = /\.(png|jpe?g|webp)$/i.test(trimmed)
   const fileName = hasExt ? trimmed : `${trimmed}.png`
   const baseUrl = `app-icon://icon/${encodeURIComponent(fileName)}`
-  return iconVersion ? `${baseUrl}?v={${iconVersion}` : baseUrl
+  return iconVersion ? `${baseUrl}?v=${iconVersion}` : baseUrl
 }
 
 function ButtonForm({
   size,
   onClick,
   iconName,
+  iconVersion,
   onRightClick,
   title
 }: ButtonFormProps): React.JSX.Element {
   const dimension = `clamp(24px, 15vw, ${size}px)`
-  const iconSrc = resolveIconSrc(iconName)
+  const versionsCtx = useContext(IconVersionsContext)
+  const trimmed = typeof iconName === 'string' ? iconName.trim() : ''
+  const lookupKey = trimmed.replace(/\.(png|jpe?g|webp)$/i, '')
+  const resolvedVersion = iconVersion ?? (lookupKey ? versionsCtx?.versions[lookupKey] : undefined)
+
+  const iconSrc = resolveIconSrc(iconName, resolvedVersion)
 
   const handleMouseDown = (e: React.MouseEvent<HTMLButtonElement>): void => {
     if (e.button === 0) {
