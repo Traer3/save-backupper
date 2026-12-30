@@ -20,10 +20,9 @@ export interface UserData {
 
 interface NewBackupProps {
   setNewBackup: React.Dispatch<React.SetStateAction<boolean>>
-  bumpIconVersion: (gamePath: string) => void
 }
 
-const NewBackup = ({ setNewBackup, bumpIconVersion }: NewBackupProps): React.JSX.Element => {
+const NewBackup = ({ setNewBackup }: NewBackupProps): React.JSX.Element => {
   const { bumpVersion } = useIconVersions()
   const queryClient = useQueryClient()
   const [userData, setUserData] = useState<UserData>({
@@ -96,7 +95,6 @@ const NewBackup = ({ setNewBackup, bumpIconVersion }: NewBackupProps): React.JSX
         await queryClient.invalidateQueries({
           queryKey: ['uploadCustomIcons']
         })
-        bumpIconVersion(userData.gamePath)
       }
     }
   }
@@ -111,7 +109,6 @@ const NewBackup = ({ setNewBackup, bumpIconVersion }: NewBackupProps): React.JSX
       console.log('userDataON SAVE : ', userData)
       await writeInfo()
       await saveNewIcon()
-      //await window.api.clearCache()
       return await onTriggerSave(userData.gamePath)
     },
     onSuccess: async () => {
@@ -132,7 +129,6 @@ const NewBackup = ({ setNewBackup, bumpIconVersion }: NewBackupProps): React.JSX
   }
 
   const hasError = trigeredError.length > 0
-  // const currentIcon = iconPreview !== null ? iconPreview : 'default'
 
   return (
     <div className="non-draggable" style={styles.mainBody}>
@@ -144,7 +140,7 @@ const NewBackup = ({ setNewBackup, bumpIconVersion }: NewBackupProps): React.JSX
             newBackground="#4C7DC0"
             onClick={onShowIcons}
             setUserData={setUserData}
-            iconName={userData.iconName} //iconName={currentIcon}
+            iconName={userData.iconName}
           />
           <div style={styles.formHolder}>
             <SaveTextInfoForm

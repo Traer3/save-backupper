@@ -1,4 +1,3 @@
-/* eslint-disable prettier/prettier */
 import settingsIcon from '../../../../resources/settingsIcon.png'
 import addCircleIcon from '../../../../resources/addCircleIcon.png'
 import archiveIcon from '../../../../resources/archiveIcon.png'
@@ -26,7 +25,7 @@ import { IconVersionsContext } from '@renderer/IconVersionsContext'
 type ButtonFormProps = {
   size?: number
   iconName?: string
-  iconVersion?: number,
+  iconVersion?: number
   onClick?: () => void
   onRightClick?: () => void
   title?: string
@@ -55,17 +54,16 @@ const icons = {
   oneMonth: oneMonthIcon,
   default: DefaultIcon
 }
-
 const uiIconMap: Record<string, string> = icons
 function resolveIconSrc(iconName?: string, iconVersion?: number): string {
   const trimmed = typeof iconName === 'string' ? iconName.trim() : ''
   if (!trimmed) {
     return icons.default
   }
-  if (trimmed.startsWith('data:')){
+  if (trimmed.startsWith('data:')) {
     return trimmed
   }
-  if(Object.prototype.hasOwnProperty.call(uiIconMap,trimmed)){
+  if (Object.prototype.hasOwnProperty.call(uiIconMap, trimmed)) {
     return uiIconMap[trimmed]
   }
 
@@ -88,7 +86,6 @@ function ButtonForm({
   const trimmed = typeof iconName === 'string' ? iconName.trim() : ''
   const lookupKey = trimmed.replace(/\.(png|jpe?g|webp)$/i, '')
   const resolvedVersion = iconVersion ?? (lookupKey ? versionsCtx?.versions[lookupKey] : undefined)
-
   const iconSrc = resolveIconSrc(iconName, resolvedVersion)
 
   const handleMouseDown = (e: React.MouseEvent<HTMLButtonElement>): void => {
@@ -100,7 +97,7 @@ function ButtonForm({
       onRightClick?.()
     }
   }
- 
+
   const imageElement = (
     <img
       src={iconSrc}
@@ -143,5 +140,4 @@ function ButtonForm({
     </button>
   )
 }
-
 export default ButtonForm

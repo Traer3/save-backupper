@@ -4,7 +4,6 @@ import TextButton from './TextButton'
 import { useQuery } from '@tanstack/react-query'
 
 interface SelectIconProps {
-  // setIconPreview: React.Dispatch<React.SetStateAction<string | null>>
   changeUserData: (key: string, newData: string) => void
 }
 
@@ -27,8 +26,6 @@ const SelectIcon = ({ changeUserData }: SelectIconProps): React.JSX.Element => {
     }
   })
 
-  // console.log(icons)
-
   const handleWheel = (e: React.WheelEvent<HTMLUListElement>): void => {
     if (scrollRef.current) {
       if (e.deltaY !== 0) {
@@ -42,7 +39,6 @@ const SelectIcon = ({ changeUserData }: SelectIconProps): React.JSX.Element => {
     setSelectedFile(file)
     if (!file) {
       changeUserData('iconName', '')
-      //setIconPreview(null)
       return
     }
 
@@ -50,13 +46,11 @@ const SelectIcon = ({ changeUserData }: SelectIconProps): React.JSX.Element => {
     reader.onload = () => {
       if (typeof reader.result === 'string') {
         changeUserData('iconName', reader.result)
-        // setIconPreview(reader.result)
       }
     }
     reader.onerror = () => {
       console.error(`Error reading file:`, reader.error)
       changeUserData('iconName', '')
-      // setIconPreview(null)
     }
     reader.readAsDataURL(file as unknown as globalThis.Blob)
   }
