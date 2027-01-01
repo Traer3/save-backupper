@@ -19,7 +19,7 @@ import twelveHoursIcon from '../../../../resources/twelveHoursIcon.png'
 import thirtyDaysIcon from '../../../../resources/thirtyDaysIcon.png'
 import oneMonthIcon from '../../../../resources/oneMonthIcon.png'
 import DefaultIcon from '../../../../resources/defaultIcon.png'
-import { useContext } from 'react'
+import { useContext, useState } from 'react'
 import { IconVersionsContext } from '@renderer/IconVersionsContext'
 
 type ButtonFormProps = {
@@ -55,6 +55,7 @@ const icons = {
   default: DefaultIcon
 }
 const uiIconMap: Record<string, string> = icons
+
 function resolveIconSrc(iconName?: string, iconVersion?: number): string {
   const trimmed = typeof iconName === 'string' ? iconName.trim() : ''
   if (!trimmed) {
@@ -70,6 +71,7 @@ function resolveIconSrc(iconName?: string, iconVersion?: number): string {
   const hasExt = /\.(png|jpe?g|webp)$/i.test(trimmed)
   const fileName = hasExt ? trimmed : `${trimmed}.png`
   const baseUrl = `app-icon://icon/${encodeURIComponent(fileName)}`
+
   return iconVersion ? `${baseUrl}?v=${iconVersion}` : baseUrl
 }
 
@@ -81,6 +83,7 @@ function ButtonForm({
   onRightClick,
   title
 }: ButtonFormProps): React.JSX.Element {
+  const [failedSrc, setFailedSrc] = useState<boolean>(false)
   const dimension = `clamp(24px, 15vw, ${size}px)`
   const versionsCtx = useContext(IconVersionsContext)
   const trimmed = typeof iconName === 'string' ? iconName.trim() : ''
@@ -100,8 +103,11 @@ function ButtonForm({
 
   const imageElement = (
     <img
-      src={iconSrc}
+      src={failedSrc ? icons.default : iconSrc}
       alt={icons.default}
+      onError={() => {
+        setFailedSrc(true)
+      }}
       style={{
         height: dimension,
         width: dimension,

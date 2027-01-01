@@ -2,6 +2,7 @@ import { net, protocol } from 'electron'
 import { toolsService } from './services/toolsService'
 import path from 'path'
 import { pathToFileURL } from 'url'
+import fs from 'fs/promises'
 
 export async function registerIconProtocol(): Promise<void> {
   const iconsDir = await toolsService.getIconsFolder()
@@ -24,6 +25,11 @@ export async function registerIconProtocol(): Promise<void> {
     const resolvedFile = path.resolve(fullPath)
     if (!resolvedFile.startsWith(resolvedDir)) {
       return new Response('Forbidden', { status: 403 })
+    }
+    try {
+      await fs.access(resolvedFile)
+    } catch {
+      return new Response('Forbidden', { status: 404 })
     }
     return net.fetch(pathToFileURL(resolvedFile).toString())
 
