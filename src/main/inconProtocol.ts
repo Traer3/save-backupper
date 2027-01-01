@@ -32,21 +32,5 @@ export async function registerIconProtocol(): Promise<void> {
       return new Response('Forbidden', { status: 404 })
     }
     return net.fetch(pathToFileURL(resolvedFile).toString())
-
-    //если не сохранять кэш, то хуйня подвисает
-    // const response = await net.fetch(pathToFileURL(resolvedFile).toString(), {
-    //   cache: 'no-cache'
-    // })
-
-    // const headers = new Headers(response.headers)
-    // headers.set('Cache-Control', 'no-store, no-cache, must-revalidate')
-    // headers.delete('ETag')
-    // headers.delete('Last-Modified')
-
-    // return new Response(response.body, {
-    //   status: response.status,
-    //   statusText: response.statusText,
-    //   headers
-    // })
   })
 }
