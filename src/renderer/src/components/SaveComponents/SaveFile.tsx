@@ -12,6 +12,7 @@ interface SaveFileProps {
   savePath: string
   backupDelay?: string
   iconName?: string
+  onEdit?: () => void
 }
 
 const calculateRemainingSeconds = (
@@ -36,7 +37,8 @@ const SaveFile = ({
   gameName,
   savePath,
   backupDelay,
-  iconName
+  iconName,
+  onEdit
 }: SaveFileProps): React.JSX.Element => {
   const queryClient = useQueryClient()
   const [showExtra, setShowExtra] = useState(false)
@@ -139,6 +141,7 @@ const SaveFile = ({
               onDelete={deleteBackup}
               createBackup={createBackup}
               offlineArchive={offlineArchive}
+              onEdit={onEdit}
             />
           )}
         </>

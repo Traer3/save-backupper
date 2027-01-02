@@ -8,6 +8,7 @@ type SaveInfoFormProps = {
   onDelete?: () => void
   createBackup?: () => void
   offlineArchive?: () => void
+  onEdit?: () => void
 }
 
 const SaveInfoForm = ({
@@ -15,7 +16,8 @@ const SaveInfoForm = ({
   backupDelay,
   onDelete,
   createBackup,
-  offlineArchive
+  offlineArchive,
+  onEdit
 }: SaveInfoFormProps): React.JSX.Element => {
   return (
     <div style={styles.mainBody}>
@@ -29,6 +31,7 @@ const SaveInfoForm = ({
             title="Create offline backup"
             onClick={offlineArchive}
           />
+          <ButtonForm size={30} iconName="settings" onClick={() => onEdit?.()} />
           <ButtonForm size={30} iconName="emptyTrash" onClick={() => onDelete?.()} />
         </ButtonHolder>
       </div>

@@ -14,12 +14,18 @@ import HighlightProblemFrom from '../ui/HighlightProblem'
 interface BackupperMainProps {
   setAuthorized: React.Dispatch<React.SetStateAction<boolean>>
 }
+
+// type UserDataProps = {
+//   userData: UserData
+// }
+
 type ActiveOverlay = 'backupAll' | 'archiveAll' | 'settings' | 'terminal' | null
 const BackupperMain = ({ setAuthorized }: BackupperMainProps): React.JSX.Element => {
   const [activeOverlay, setActiveOverlay] = useState<ActiveOverlay>(null)
   const [newBackup, setNewBackup] = useState(false)
   const [problem, setProblem] = useState<boolean>(false)
   const [editedUserData, setEditedUserData] = useState<UserData[] | null>(null)
+  const [editBackup, setEditBackup] = useState<boolean>(false)
 
   const queryClient = useQueryClient()
   const { data: userBackups, isLoading } = useQuery({
@@ -112,6 +118,14 @@ const BackupperMain = ({ setAuthorized }: BackupperMainProps): React.JSX.Element
     }
   }
 
+  const onEdit = (item: UserData): void => {
+    console.log('userData:', item)
+    setEditBackup(!editBackup)
+    
+  }
+
+
+
   return (
     <Loading loading={isLoading} loadingStyle={true}>
       <div className="non-draggable" style={styles.mainBody}>
@@ -151,6 +165,9 @@ const BackupperMain = ({ setAuthorized }: BackupperMainProps): React.JSX.Element
                   savePath={obj.gamePath}
                   backupDelay={obj.backupDelay}
                   iconName={obj.iconName}
+                  onEdit={() => {
+                    onEdit(obj)
+                  }}
                 />
               ))}
             </SaveListForm>
